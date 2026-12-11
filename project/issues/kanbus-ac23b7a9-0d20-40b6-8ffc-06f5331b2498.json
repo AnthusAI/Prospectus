@@ -12,9 +12,17 @@
     "notifications"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "037183fb-6779-4c24-9cc8-2f109ceddbaf",
+      "author": "unknown",
+      "text": "Caducus is a Python package (AnthusAI/Caducus, pinned ==0.7.0 with the notify extra in Papyrus). Papyrus is the reference integration: caducus.notify kinds (class operator/admin/account/public), grouped triage-ready email from notify.anth.us via SES, a per-AWS-account operator listener, and an alert catalog in the host app. See docs/notifications-plan.md in Caducus and infra/monitoring plus src/papyrus_content/notifications in Papyrus. Cyclotron has no Caducus code in its repo. Prospectus is TypeScript, so decide: call the package from a small Python Lambda, or port the sender.",
+      "created_at": "2026-12-11T12:03:48.828349Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-11T12:01:59.435986Z",
-  "updated_at": "2026-12-11T12:01:59.437135Z",
+  "updated_at": "2026-12-11T12:03:48.846229Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
