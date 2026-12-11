@@ -1,0 +1,22 @@
+{
+  "id": "kanbus-036dab51-600e-4753-bc6f-3345bbf70ef2",
+  "title": "Store the Caducus credential and deploy the notifier",
+  "description": "Deploy the Lambda stack, SES permission to send as the operator identity, and any secret, via Ryan's M1 Mac with Remote Control (cloud threads have no AWS access). Show the change set to Ryan before executing.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-ac23b7a9-0d20-40b6-8ffc-06f5331b2498",
+  "labels": [
+    "notifications"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:02:09.044981Z",
+  "updated_at": "2026-12-11T12:17:19.003744Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
