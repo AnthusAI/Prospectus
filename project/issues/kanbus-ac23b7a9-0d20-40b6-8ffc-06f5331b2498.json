@@ -1,7 +1,7 @@
 {
   "id": "kanbus-ac23b7a9-0d20-40b6-8ffc-06f5331b2498",
   "title": "Send operator notifications through Caducus",
-  "description": "Prospectus has no Caducus integration today. Send operator alerts for important events through Caducus (caduc.us). Phase 1: a new inbound lead that passes the plausibility check. Blocked on: Caducus ingest API/auth details from Ryan's team. AWS/secret setup goes through Ryan's Mac via Remote Control.",
+  "description": "DECIDED (Ryan, 2026-12-11): a Caducus microservice inside Prospectus. A small Python Lambda uses the caducus package (pin ==0.7.0 with the notify extra, as Papyrus does) and sends grouped, triage-ready operator email from notify.anth.us. Reference: Papyrus src/papyrus_content/notifications, infra/monitoring/alarm-catalog.yaml, and Caducus docs/notifications-plan.md. The TypeScript intake hands the Lambda an event; it never blocks filing. Phase 1: a new lead that looks real. May key on the lead review status model (custom.lead_review, kanbus-76c4c3, PR 160) to alert only unreviewed leads and to stop alerts on rejected ones. AWS and secret steps go through Ryan's Mac via Remote Control. Implementation workers use Sonnet 5.5.",
   "type": "epic",
   "status": "open",
   "priority": 2,
@@ -22,7 +22,7 @@
     }
   ],
   "created_at": "2026-12-11T12:01:59.435986Z",
-  "updated_at": "2026-12-11T12:03:48.846229Z",
+  "updated_at": "2026-12-11T12:17:17.247301Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

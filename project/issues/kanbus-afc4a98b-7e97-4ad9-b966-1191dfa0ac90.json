@@ -1,7 +1,7 @@
 {
   "id": "kanbus-afc4a98b-7e97-4ad9-b966-1191dfa0ac90",
-  "title": "Document the Caducus ingest API and auth for Prospectus",
-  "description": "Ryan's team to supply: endpoint, auth method, event schema, severity/channel model, test environment. Needed before any code.",
+  "title": "Pin the Caducus package and pick the sender setup for Prospectus",
+  "description": "Caducus API is known (package caducus.notify, kinds, operator class, SES from notify.anth.us). Decide with Papyrus's setup as the model: whether Prospectus reuses the account's operator directory and SES identity/config set, the kind name (e.g. lead_new), and the version pin. Write the findings in the epic.",
   "type": "task",
   "status": "open",
   "priority": 2,
@@ -14,7 +14,7 @@
   "dependencies": [],
   "comments": [],
   "created_at": "2026-12-11T12:02:07.875443Z",
-  "updated_at": "2026-12-11T12:02:07.875699Z",
+  "updated_at": "2026-12-11T12:17:17.696938Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

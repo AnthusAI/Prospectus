@@ -1,7 +1,7 @@
 {
   "id": "kanbus-a0a03a57-47d8-4471-8dcd-7419b6d5b585",
-  "title": "Add a notifier port in the intake pipeline with a Caducus adapter",
-  "description": "Add a small notifier interface to server/intake.ts options (like spamScorer) and a Caducus HTTP adapter. Failures never block intake filing; best-effort send with retry. Behavior specs first; unit tests with a fake Caducus.",
+  "title": "Add a Python Caducus Lambda and an intake notifier port",
+  "description": "Two parts. (1) A Python Lambda in Prospectus (package caducus.notify, mirroring Papyrus's handler/catalog layout) with a lead_new kind rendering name, org, message excerpt, spam verdict and a lead link. (2) A notifier interface in server/intake.ts options (like spamScorer) that invokes the Lambda asynchronously with a small event. Failures never block or fail filing. Feature files first; fake Caducus in tests.",
   "type": "task",
   "status": "open",
   "priority": 2,
@@ -14,7 +14,7 @@
   "dependencies": [],
   "comments": [],
   "created_at": "2026-12-11T12:02:08.238953Z",
-  "updated_at": "2026-12-11T12:02:08.239259Z",
+  "updated_at": "2026-12-11T12:17:18.141861Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
