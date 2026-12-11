@@ -1,0 +1,22 @@
+{
+  "id": "kanbus-a0a03a57-47d8-4471-8dcd-7419b6d5b585",
+  "title": "Add a notifier port in the intake pipeline with a Caducus adapter",
+  "description": "Add a small notifier interface to server/intake.ts options (like spamScorer) and a Caducus HTTP adapter. Failures never block intake filing; best-effort send with retry. Behavior specs first; unit tests with a fake Caducus.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-ac23b7a9-0d20-40b6-8ffc-06f5331b2498",
+  "labels": [
+    "notifications"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:02:08.238953Z",
+  "updated_at": "2026-12-11T12:02:08.239259Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

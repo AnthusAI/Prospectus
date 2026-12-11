@@ -1,0 +1,22 @@
+{
+  "id": "kanbus-ac23b7a9-0d20-40b6-8ffc-06f5331b2498",
+  "title": "Send operator notifications through Caducus",
+  "description": "Prospectus has no Caducus integration today. Send operator alerts for important events through Caducus (caduc.us). Phase 1: a new inbound lead that passes the plausibility check. Blocked on: Caducus ingest API/auth details from Ryan's team. AWS/secret setup goes through Ryan's Mac via Remote Control.",
+  "type": "epic",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [
+    "notifications"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:01:59.435986Z",
+  "updated_at": "2026-12-11T12:01:59.437135Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
