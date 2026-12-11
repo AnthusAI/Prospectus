@@ -20,7 +20,9 @@ export type LeadNotifier = (request: LeadAlertRequest) => Promise<void>;
 export function leadReviewIsRejected(custom: Record<string, unknown> | undefined): boolean {
   const review = custom?.lead_review;
   if (review === "rejected") return true;
-  return typeof review === "object" && review !== null && (review as { status?: unknown }).status === "rejected";
+  return (
+    typeof review === "object" && review !== null && (review as { status?: unknown }).status === "rejected"
+  );
 }
 
 export function leadAlertFor(

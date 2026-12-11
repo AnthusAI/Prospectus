@@ -211,7 +211,11 @@ test("a throwing notifier never blocks filing", async () => {
 });
 
 test("a hanging notifier is abandoned after the timeout", async () => {
-  const outcome = await deliverLeadAlertWithoutBlocking(() => new Promise<void>(() => undefined), {} as LeadAlertRequest, 20);
+  const outcome = await deliverLeadAlertWithoutBlocking(
+    () => new Promise<void>(() => undefined),
+    {} as LeadAlertRequest,
+    20,
+  );
   assert.equal(outcome, "failed");
 });
 
@@ -241,6 +245,10 @@ test("the Lambda notifier invokes the function asynchronously and surfaces funct
   await notifier({ inquiryId: "1" } as LeadAlertRequest);
   assert.equal(sent[0].InvocationType, "Event");
   assert.equal(sent[0].FunctionName, "prospectus-lead-alerts");
-  const failing = lambdaLeadNotifier({ send: async () => ({ FunctionError: "Unhandled" }) }, "x", (input) => input);
+  const failing = lambdaLeadNotifier(
+    { send: async () => ({ FunctionError: "Unhandled" }) },
+    "x",
+    (input) => input,
+  );
   await assert.rejects(failing({} as LeadAlertRequest));
 });

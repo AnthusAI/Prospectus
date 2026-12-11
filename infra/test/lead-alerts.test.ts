@@ -42,5 +42,8 @@ test("lead-alert code adds a Python function that may only put events, invoked a
   );
   for (const policy of alertRole as any[])
     for (const statement of policy.Properties.PolicyDocument.Statement)
-      assert.ok(!JSON.stringify(statement.Action).includes("ses:"), "alert emitter does not send mail itself");
+      assert.ok(
+        !JSON.stringify(statement.Action).includes("ses:"),
+        "alert emitter does not send mail itself",
+      );
 });
