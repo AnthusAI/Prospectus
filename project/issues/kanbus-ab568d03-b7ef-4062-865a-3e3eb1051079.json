@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-ab568d03-b7ef-4062-865a-3e3eb1051079",
+  "title": "Register the lead.new notification kind with the Caducus listener",
+  "description": "Request for the Papyrus owner agent (linked from kanbus-2755969c). Prospectus now emits operator alerts for new leads (PR 161 and 162, epic kanbus-ac23b7). A Python Lambda prospectus-lead-alerts puts an EventBridge event on the default bus of papyrus-production (712236451410): source anthus.prospectus, detail-type 'Notification Requested', detail schema 1, kind lead.new, product prospectus, severity warning (clean lead) or info (uncertain lead), groupKey new-leads, facts title/summary/url plus spamVerdict and inquiryKind.\n\nNeeded on the account's Caducus operator listener (caducus==0.7.0 with the notify extra): add this kind to the listener's CADUCUS_CONFIG_DIR notification-kinds file, exactly as in Prospectus lead-alerts/config/notification-kinds.json:\n{\"kinds\": {\"lead.new\": {\"class\": \"operator\", \"channels\": [\"email\"], \"defaultOn\": true, \"grouping\": {\"by\": [\"product\"], \"windowSeconds\": 120}}}}\nand make sure the ingest EventBridge rule admits source anthus.prospectus (a rule on anthus.* needs no change). Without the kind the router drops lead.new events. No Prospectus-side AWS change is involved; Ryan said yes on 2026-12-11 to filing this. Acceptance: after the Prospectus deploy, a labelled test demo lead on anth.us sends one grouped email to the operators from notify.anth.us.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-d6b6dce6-5b29-4030-b66c-171d4af1d938",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T13:15:41.658495475Z",
+  "updated_at": "2026-12-11T13:15:41.658527819Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

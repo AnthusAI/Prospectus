@@ -56,6 +56,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: python3 -m pip install --quiet -r lead-alerts/requirements-dev.txt
+      - run: python3 -m pytest lead-alerts
       - run: npm run build
       - run: npm run verify:bundles
       - run: npm ci --prefix infra

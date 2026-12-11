@@ -43,6 +43,12 @@ if (cliSignIn && !existsSync(resolve(cliPages, "prospectus_cli/pages.py")))
   throw new Error(
     "Build the remote CLI sign-in pages (infra/scripts/build-cli-pages-if-enabled.mjs) before enabling them",
   );
+const leadAlerts = JSON.parse(readFileSync(resolve("lead-alerts-deployment.json"), "utf8"));
+const leadAlertsArtifact = resolve(".artifacts/lead-alerts");
+if (leadAlerts.enabled && !existsSync(resolve(leadAlertsArtifact, "lead_alert_handler.py")))
+  throw new Error(
+    "Build the lead alerts package (infra/scripts/build-lead-alerts-if-enabled.mjs) before enabling it",
+  );
 createProspectusBackend(
   () => Code.fromAsset(artifact),
   evaluation.enabled ? () => Code.fromAsset(intakeArtifact) : undefined,
@@ -58,4 +64,5 @@ createProspectusBackend(
   portal ?? undefined,
   intakeSpamLabelling,
   cliSignIn ? { ...cliSignIn, code: Code.fromAsset(cliPages) } : undefined,
+  leadAlerts.enabled && evaluation.enabled ? () => Code.fromAsset(leadAlertsArtifact) : undefined,
 );
