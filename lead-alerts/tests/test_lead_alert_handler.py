@@ -120,3 +120,27 @@ def test_shipped_kind_registers_with_caducus():
     registry = load_registry(CONFIG_DIRECTORY)
     kind = registry.get("lead.new")
     assert kind is not None and kind.klass == "operator" and kind.channels == ("email",)
+
+
+def test_build_refuses_a_wheel_whose_hash_does_not_match(tmp_path):
+    from build_lambda_package import build_lambda_package
+
+    with pytest.raises(RuntimeError):
+        build_lambda_package(tmp_path / "out", b"not the pinned wheel")
+
+
+def test_build_unpacks_the_wheel_and_adds_handler_and_kind_config(tmp_path):
+    import hashlib
+    import io
+    import zipfile
+
+    from build_lambda_package import build_lambda_package
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as wheel:
+        wheel.writestr("caducus/__init__.py", "")
+    wheel_bytes = buffer.getvalue()
+    build_lambda_package(tmp_path / "out", wheel_bytes, hashlib.sha256(wheel_bytes).hexdigest())
+    assert (tmp_path / "out" / "caducus" / "__init__.py").exists()
+    assert (tmp_path / "out" / "lead_alert_handler.py").exists()
+    assert (tmp_path / "out" / "config" / "notification-kinds.json").exists()
