@@ -1950,3 +1950,19 @@ body:has(.one) {
 .one-mark.off {
   opacity: 0.45;
 }
+.one-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.one-table th,
+.one-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.one-spam-badge.rejected {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}

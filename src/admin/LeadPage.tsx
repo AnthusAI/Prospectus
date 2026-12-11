@@ -13,6 +13,7 @@ import { Eyebrow } from "../shared/ui";
 import { AppLink } from "./AppLink";
 import type { Write } from "./PipelineView";
 import { InterestPicker, OwnerField, timeline, when } from "./ProspectFields";
+import { LeadReviewPanel } from "./LeadReviewPanel";
 import { SpamReview } from "./SpamReview";
 import { SubmissionDetails } from "./SubmissionDetails";
 import { mailtoHref, submissionDetails } from "./submissions";
@@ -205,6 +206,13 @@ export function LeadPage({
       </header>
       <div className="one-columns lead-columns">
         <div className="primary">
+          <LeadReviewPanel
+            record={record}
+            configuration={configuration}
+            api={api}
+            busy={busy}
+            write={write}
+          />
           <SpamReview record={record} configuration={configuration} api={api} busy={busy} write={write} />
           <SubmissionDetails details={submission} onOpenIssue={onOpenIssue} />
           <section aria-label="Conversation" className="one-card">
