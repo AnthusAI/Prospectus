@@ -17,3 +17,5 @@ project/.overlay/
 project-local/
 cli/.venv/
 *.egg-info/
+__pycache__/
+.pytest_cache/

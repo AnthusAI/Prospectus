@@ -44,7 +44,7 @@ test("the portal bundle is built and published inside the same pipeline-deploy",
   assert.match(readFileSync("amplify/backend.ts", "utf8"), /portalHostingDeployment\(\)/);
   assert.match(
     readFileSync("amplify/create-backend.ts", "utf8"),
-    /portal,\n\s*intakeSpamLabelling,\n\s*cliSignIn,\n\s*\);/,
+    /portal,\n\s*intakeSpamLabelling,\n\s*cliSignIn,\n\s*leadAlertsCode\?\.\(backend\.stack\),\n\s*\);/,
   );
 });
 

@@ -27,6 +27,7 @@ export function createProspectusBackend(
   portal?: { assetDirectory: string },
   intakeSpamLabelling: SpamLabelling = "shadow",
   cliSignIn?: CliSignInOptions,
+  leadAlertsCode?: (stack: Stack) => Code,
 ) {
   const context = JSON.parse(process.env.CDK_CONTEXT_JSON ?? "{}");
   if (
@@ -126,6 +127,7 @@ export function createProspectusBackend(
     portal,
     intakeSpamLabelling,
     cliSignIn,
+    leadAlertsCode?.(backend.stack),
   );
   backend.addOutput({ custom: resources.outputs });
 
