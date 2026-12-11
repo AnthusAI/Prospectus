@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-a61a31f1-6606-497f-bcaf-99ff06e88240",
+  "title": "Bulk select and reject for lead cleanup",
+  "description": "Multi-select in the leads list: accept or reject selected, plus select all likely spam. One revisioned update each; show conflicts.",
+  "type": "story",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-01d39cbe-8f65-4de0-9163-0420c9f1f836",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:04:52.121515345Z",
+  "updated_at": "2026-12-11T12:05:00.236099601Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

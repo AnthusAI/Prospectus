@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-76c4c346-1c15-478d-9dd2-72676f315580",
+  "title": "Lead review status model (accept/reject)",
+  "description": "Reusable custom.lead_review = unreviewed|accepted|rejected with reviewer and time. Per-lead Accept and Reject. Reject closes the lead (archive) and clears follow-up; restorable. Document it so the Caducus alerts thread can read it. Write the feature file first.",
+  "type": "story",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-01d39cbe-8f65-4de0-9163-0420c9f1f836",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:04:52.108457567Z",
+  "updated_at": "2026-12-11T12:05:00.222479556Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
