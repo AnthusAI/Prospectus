@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-01d39cbe-8f65-4de0-9163-0420c9f1f836",
+  "title": "Lead review and cleanup",
+  "description": "Ryan cannot review or remove leads. Add a leads list, accept/reject review status, archive on reject, delete forever, bulk cleanup. Decision (Ryan 2026-12-11): reject archives; delete forever is a separate action. Status model must be reusable by the Caducus alerts thread. Implementation workers use Sonnet 5.5.",
+  "type": "epic",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:04:39.707445529Z",
+  "updated_at": "2026-12-11T12:04:39.707483785Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
