@@ -8,6 +8,11 @@ const ICON_PATHS = {
       <path d="M3 10h18M8 3v4M16 3v4" />
     </>
   ),
+  leads: (
+    <>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </>
+  ),
   pipeline: (
     <>
       <rect x="3" y="4" width="5" height="16" />

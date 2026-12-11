@@ -19,6 +19,7 @@ import { BillingView } from "./admin/BillingView";
 import { EngagementsView } from "./admin/EngagementsView";
 import { InvoiceView } from "./admin/InvoiceView";
 import { PaymentView, RecordPaymentView } from "./admin/PaymentViews";
+import { LeadsView } from "./admin/LeadsView";
 import { PipelineView } from "./admin/PipelineView";
 import { RaiseInvoiceView } from "./admin/RaiseInvoiceView";
 import { attention } from "./billing/derive";
@@ -499,6 +500,16 @@ export function App() {
               <span>{UNAVAILABLE_PAGES[page]}</span>
             </Unavailable>
           </main>
+        ) : page === "leads" ? (
+          <LeadsView
+            api={api}
+            configuration={configuration}
+            version={version}
+            search={search}
+            onOpen={(record) => openProspect(record)}
+            onError={reportError}
+            onNotice={setNotice}
+          />
         ) : page === "today" ? (
           <TodayView
             api={api}

@@ -94,6 +94,12 @@ export class KanbusClient {
       body: JSON.stringify(changes),
     });
   }
+  delete(id: string, revision: string): Promise<void> {
+    return this.request<unknown>(`/issues/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { "If-Match": revision, "X-Operation-Id": operationId() },
+    }).then(() => undefined);
+  }
   comment(id: string, revision: string, text: string): Promise<IssueRecord> {
     return this.request(`/issues/${encodeURIComponent(id)}/comments`, {
       method: "POST",

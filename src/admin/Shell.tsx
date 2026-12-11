@@ -16,6 +16,7 @@ export type Page = PageKey;
 export const PAGES: Record<Page, { label: string; icon: IconName; group: "Sell" | "Serve" | "Admin" }> = {
   today: { label: "Today", icon: "today", group: "Sell" },
   pipeline: { label: "Pipeline", icon: "pipeline", group: "Sell" },
+  leads: { label: "Leads", icon: "leads", group: "Sell" },
   accounts: { label: "Accounts", icon: "accounts", group: "Serve" },
   engagements: { label: "Engagements", icon: "engagements", group: "Serve" },
   billing: { label: "Usage and billing", icon: "billing", group: "Serve" },
