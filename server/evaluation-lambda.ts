@@ -18,6 +18,7 @@ import { NEWSLETTER_CONTACT_POLICY, NewsletterService } from "./newsletter";
 import { sesListMailer } from "./newsletter-mailer";
 import { parameterStoreTokenSecret } from "./newsletter-token";
 import { spamLabellingForMode } from "./intake-spam";
+import { lambdaLeadNotifier } from "./lead-alert";
 
 const required = (name: string) => {
   const value = process.env[name];
@@ -47,6 +48,14 @@ const request = canonicalRequest(async (event) => {
   if (result.FunctionError || !result.Payload) throw new Error("Private CRM invocation was not confirmed.");
   return JSON.parse(Buffer.from(result.Payload).toString("utf8"));
 });
+const leadAlertFunctionName = process.env.PROSPECTUS_LEAD_ALERT_FUNCTION;
+const leadNotifier = leadAlertFunctionName
+  ? lambdaLeadNotifier(
+      client as unknown as Parameters<typeof lambdaLeadNotifier>[0],
+      leadAlertFunctionName,
+      (input) => new InvokeCommand(input as unknown as ConstructorParameters<typeof InvokeCommand>[0]),
+    )
+  : undefined;
 const identityStore = createScopedS3ControlStore({
   enabled: true,
   executable: "/var/task/prospectus-s3-controls",
@@ -71,6 +80,7 @@ const openLocalService = async (
       identityStore,
       request,
       spamLabelling,
+      ...(leadNotifier ? { leadNotifier } : {}),
       ...source,
     });
     return {
@@ -126,6 +136,7 @@ export const handler = createEvaluationHandler({
         identityStore,
         request,
         spamLabelling,
+        ...(leadNotifier ? { leadNotifier } : {}),
       });
       return {
         submit: service.submit.bind(service),
