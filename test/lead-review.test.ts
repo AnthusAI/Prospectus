@@ -41,7 +41,7 @@ const prospect = (
     status,
     labels,
     custom: { next_follow_up_at: "2026-12-20", ...custom },
-  }) as Issue;
+  }) as unknown as Issue;
 const record = (issue: Issue, revision = `rev-${issue.id}`): IssueRecord => ({ issue, revision });
 
 test("a prospect without lead_review is unreviewed, and a bare string is read too", () => {
@@ -67,7 +67,7 @@ test("rejecting archives, clears the follow-up, and remembers the prior stage", 
   assert.equal(changes.status, "lost");
   assert.equal(changes.custom.next_follow_up_at, null);
   assert.equal(
-    leadReview({ ...prospect("a"), custom: changes.custom } as Issue).previous_status,
+    leadReview({ ...prospect("a"), custom: changes.custom } as unknown as Issue).previous_status,
     "contacted",
   );
 });
@@ -77,7 +77,7 @@ test("undoing a rejection returns the lead to the stage it came from", () => {
     ...prospect("a"),
     status: "lost",
     ...leadReviewChanges(prospect("a"), "rejected", configuration, now),
-  } as Issue;
+  } as unknown as Issue;
   const restored = leadReviewChanges(rejected, "unreviewed", configuration, now);
   assert.equal(restored.status, "contacted");
   assert.equal((restored.custom.lead_review as { status: string }).status, "unreviewed");
