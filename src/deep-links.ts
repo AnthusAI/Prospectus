@@ -4,7 +4,15 @@ const PLACEHOLDER_ORIGIN = "https://return-target.invalid";
 const MAXIMUM_RETURN_TARGET_LENGTH = 300;
 
 /** Every console page that has a path of its own. */
-export type PageKey = "today" | "pipeline" | "accounts" | "engagements" | "billing" | "team" | "settings";
+export type PageKey =
+  | "today"
+  | "pipeline"
+  | "leads"
+  | "accounts"
+  | "engagements"
+  | "billing"
+  | "team"
+  | "settings";
 
 export interface RouteLocation {
   page: PageKey;
@@ -18,6 +26,7 @@ const ID = "([A-Za-z0-9_-]{1,100})";
 export const PAGE_PATHS: Record<PageKey, string> = {
   today: "/today",
   pipeline: "/pipeline",
+  leads: "/leads",
   accounts: "/accounts",
   engagements: "/engagements",
   billing: "/billing",

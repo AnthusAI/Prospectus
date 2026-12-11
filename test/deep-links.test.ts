@@ -38,6 +38,7 @@ test("every console page has a path that loads directly", () => {
     pipeline: "/pipeline",
     accounts: "/accounts",
     engagements: "/engagements",
+    leads: "/leads",
     billing: "/billing",
     team: "/team",
     settings: "/settings",

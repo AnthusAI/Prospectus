@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-f770ad57-bb82-4e88-b5f6-75df84016ec0",
+  "title": "Ryan one-time junk cleanup of existing leads",
+  "description": "After list and bulk reject ship, Ryan reviews and purges existing junk. Any production data work runs on Ryan's Mac.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-01d39cbe-8f65-4de0-9163-0420c9f1f836",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-11T12:04:52.151552569Z",
+  "updated_at": "2026-12-11T12:05:00.263870755Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
