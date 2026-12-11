@@ -14,6 +14,7 @@ import {
   type IntakeFormConfig,
 } from "../../server/intake-forms";
 import { spamLabellingForMode, type SpamLabelling } from "../../server/intake-spam-mode";
+import { LeadAlerts } from "./lead-alerts";
 import { NewsletterMail } from "./newsletter-mail";
 import { throttleRoutes, type RouteThrottle } from "./throttle-routes";
 import { PROJECT_NAMESPACE, SITE_DOMAIN, TARGET_ACCOUNT } from "./scope";
@@ -48,6 +49,7 @@ export class EvaluationIntake extends Construct {
     contactMode: IntakeContactMode = "synthetic-only",
     registryForms: readonly IntakeFormConfig[] = [],
     spamLabelling: SpamLabelling = "shadow",
+    leadAlertsCode?: lambda.Code,
   ) {
     super(scope, id);
     spamLabellingForMode(spamLabelling);
@@ -84,6 +86,14 @@ export class EvaluationIntake extends Construct {
         ],
       }),
     );
+    const leadAlerts = leadAlertsCode ? new LeadAlerts(this, "LeadAlerts", leadAlertsCode) : undefined;
+    if (leadAlerts)
+      role.addToPolicy(
+        new iam.PolicyStatement({
+          actions: ["lambda:InvokeFunction"],
+          resources: [leadAlerts.function.functionArn],
+        }),
+      );
     const handler = new lambda.Function(this, "Handler", {
       functionName: "prospectus-intake-evaluation",
       runtime: lambda.Runtime.NODEJS_24_X,
@@ -108,6 +118,7 @@ export class EvaluationIntake extends Construct {
         PROSPECTUS_EVALUATION_WORKSPACE: PROJECT_NAMESPACE,
         PROSPECTUS_EVALUATION_BUCKET: `prospectus-records-${TARGET_ACCOUNT}`,
         PROSPECTUS_CANONICAL_FUNCTION: "prospectus-api",
+        ...(leadAlerts ? { PROSPECTUS_LEAD_ALERT_FUNCTION: leadAlerts.function.functionName } : {}),
       },
     });
     const api = new apigw.HttpApi(this, "Api", {
