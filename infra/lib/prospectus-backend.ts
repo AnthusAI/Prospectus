@@ -44,6 +44,7 @@ export class ProspectusBackend extends Construct {
     portal?: { assetDirectory: string },
     intakeSpamLabelling: SpamLabelling = "shadow",
     cliSignIn?: CliSignInOptions,
+    leadAlertsCode?: lambda.Code,
   ) {
     super(scope, id);
     cdk.Tags.of(this).add("anthus:project", "Prospectus");
@@ -386,6 +387,7 @@ export class ProspectusBackend extends Construct {
         intakeContactMode,
         intakeForms,
         intakeSpamLabelling,
+        leadAlertsCode,
       );
       outputs.EvaluationIntakeUrl = intake.url;
       if (intake.waitlistBaseUrl) outputs.IntakeWaitlistBaseUrl = intake.waitlistBaseUrl;

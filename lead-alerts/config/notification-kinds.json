@@ -1,0 +1,10 @@
+{
+  "kinds": {
+    "lead.new": {
+      "class": "operator",
+      "channels": ["email"],
+      "defaultOn": true,
+      "grouping": { "by": ["product"], "windowSeconds": 120 }
+    }
+  }
+}

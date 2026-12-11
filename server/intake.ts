@@ -8,6 +8,7 @@ import type { ConditionalControlStore } from "./control-store";
 import { IdentityClaims, SharedReceiptConflict } from "./identity";
 import { IntakeInbox, derivedUuid, type StoredInboxItem } from "./inbox";
 import { SYNTHETIC_CONTACT_POLICY, type IntakeContactPolicy } from "./intake-contact-policy";
+import { deliverLeadAlertWithoutBlocking, leadAlertFor, type LeadNotifier } from "./lead-alert";
 import { formLabels, matchesAttributePattern, type IntakeFormConfig } from "./intake-forms";
 import {
   MAX_ELAPSED_MS,
@@ -110,6 +111,7 @@ interface Receipt {
   inquiry: Inquiry;
   complete: boolean;
   write?: WriteIntent;
+  leadAlerted?: boolean;
 }
 interface Ledger {
   version: 1;
@@ -134,6 +136,8 @@ export interface IntakeOptions {
   spamLabelling?: SpamLabelling;
   /** Test seam: replaces the shipped scorer. Its failures are always treated as clean. */
   spamScorer?: (input: SpamInput) => SpamResult;
+  /** Asked once for each newly created prospect that looks real. Its failures never affect filing. */
+  leadNotifier?: LeadNotifier;
 }
 export const LIKELY_SPAM_LABEL = "likely-spam";
 /** A short, data-free code for logs and the inbox; never the message text. */
@@ -771,6 +775,20 @@ export class IntakeService {
     };
   }
 
+  private async alertOperatorsOfNewLead(receipt: Receipt, record: IssueRecord): Promise<void> {
+    if (!this.options.leadNotifier || receipt.leadAlerted) return;
+    const request = leadAlertFor(receipt.inquiry, record.issue.id, record.issue.custom);
+    if (!request) return;
+    receipt.leadAlerted = true;
+    const outcome = await deliverLeadAlertWithoutBlocking(this.options.leadNotifier, request);
+    if (outcome === "failed") this.report({ event: "lead_alert_failed", reason: "notifier_error" });
+    try {
+      await this.save();
+    } catch (error) {
+      this.diagnose("ledger_unavailable", error);
+    }
+  }
+
   private async process(receipt: Receipt): Promise<void> {
     if (receipt.write?.method === "POST")
       throw new IntakeError(
@@ -847,6 +865,7 @@ export class IntakeService {
           record = (await this.options.request(
             `/issues/${encodeURIComponent(record.issue.id)}`,
           )) as IssueRecord;
+          await this.alertOperatorsOfNewLead(receipt, record);
         }
         this.ledger.contacts[key] = record.issue.id;
         const inquiries = record.issue.custom?.inquiries ?? [];

@@ -107,10 +107,17 @@
         "model": "claude-opus-5-5",
         "name": "Prospectus implementation"
       }
+    },
+    {
+      "id": "05064281-5489-461b-a2e0-1e32cc13d8bb",
+      "author": "unknown",
+      "text": "Papyrus owner: Prospectus now emits lead.new Caducus events. The listener needs that kind registered; details and the exact config are on the new task under epic kanbus-d6b6dce6 (Register the lead.new notification kind with the Caducus listener).",
+      "created_at": "2026-12-11T13:15:41.688325631Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-17T07:14:48.913519Z",
-  "updated_at": "2026-10-31T12:34:24.682115Z",
+  "updated_at": "2026-12-11T13:15:41.688398253Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
