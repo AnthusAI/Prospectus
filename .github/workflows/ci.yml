@@ -1,5 +1,5 @@
-# Merge to main deploys once, after green CI: the deploy job starts the Amplify job for this exact
-# commit through GitHub OIDC. Amplify's own auto-build on main is off, so nothing builds twice.
+# Merge to main deploys once, after green CI and Ryan's approval of the production environment: the
+# deploy job starts the Amplify job for this exact commit through GitHub OIDC. Amplify's own auto-build on main is off, so nothing builds twice.
 name: CI
 on:
   push:
@@ -83,8 +83,15 @@ jobs:
           if node -e 'process.exit(require("./accounts/deployment.json").enabled ? 0 : 1)'; then
             PROSPECTUS_ACCOUNTS_UI=1 node --import tsx --test test/accounts-persisted-ui.test.ts
           fi
-  deploy:
+  approve-production:
     needs: application
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Releasing commit ${GITHUB_SHA} to production"
+  deploy:
+    needs: [application, approve-production]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       id-token: write
