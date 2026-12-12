@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from caducus.notify.events import parse_event
 from caducus.notify.kinds import load_registry
 
-from lead_alert_handler import EVENT_SOURCE, build_event_detail, eventbridge_publisher, handle_lead_alert
+from lead_alert_handler import EVENT_SOURCE, LeadAlertRefused, build_event_detail, eventbridge_publisher, handle_lead_alert
 
 CONFIG_DIRECTORY = os.path.join(os.path.dirname(__file__), "..", "config")
 
@@ -59,21 +59,51 @@ def test_uncertain_lead_is_lower_severity_and_marked_for_review():
 @pytest.mark.parametrize("verdict", ["likely_spam", "unscored", "bogus"])
 def test_other_verdicts_are_refused(verdict):
     publisher = RecordingPublisher()
-    result = handle_lead_alert(clean_request(spamVerdict=verdict), publisher)
-    assert result["status"] == "refused"
+    with pytest.raises(LeadAlertRefused):
+        handle_lead_alert(clean_request(spamVerdict=verdict), publisher)
     assert publisher.details == []
 
 
-def test_missing_inquiry_id_is_refused_without_raising():
+def test_missing_inquiry_id_raises_and_publishes_nothing():
     publisher = RecordingPublisher()
     request = clean_request()
     del request["inquiryId"]
-    assert handle_lead_alert(request, publisher)["status"] == "refused"
+    with pytest.raises(LeadAlertRefused):
+        handle_lead_alert(request, publisher)
     assert publisher.details == []
 
 
-def test_non_object_request_is_refused():
-    assert handle_lead_alert("nope", RecordingPublisher())["status"] == "refused"
+def test_non_object_request_raises():
+    with pytest.raises(LeadAlertRefused):
+        handle_lead_alert("nope", RecordingPublisher())
+
+
+def test_refusal_log_names_the_reason_class_and_kind_but_not_the_person(caplog):
+    with caplog.at_level("INFO"):
+        with pytest.raises(LeadAlertRefused):
+            handle_lead_alert(clean_request(spamVerdict="bogus"), RecordingPublisher())
+    logged = caplog.text
+    assert "LeadAlertRequestInvalid" in logged
+    assert "demo" in logged
+    for private_text in ("Alex Example", "Example Studio", "contracts team"):
+        assert private_text not in logged
+
+
+def test_publish_failure_propagates():
+    def failing_publisher(detail):
+        raise RuntimeError("bus unavailable")
+
+    with pytest.raises(RuntimeError):
+        handle_lead_alert(clean_request(), failing_publisher)
+
+
+def test_success_logs_the_event_id_and_nothing_about_the_person(caplog):
+    with caplog.at_level("INFO"):
+        result = handle_lead_alert(clean_request(), RecordingPublisher())
+    assert result["status"] == "published"
+    assert result["eventId"] in caplog.text
+    for private_text in ("Alex Example", "Example Studio", "contracts team"):
+        assert private_text not in caplog.text
 
 
 def test_event_id_is_stable_for_one_inquiry():
