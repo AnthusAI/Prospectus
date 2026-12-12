@@ -5,7 +5,7 @@ import type { IssueRecord } from "../src/client";
 import { nextBusinessDay } from "../src/prospect";
 export { nextBusinessDay };
 import type { ConditionalControlStore } from "./control-store";
-import { IdentityClaims, SharedReceiptConflict } from "./identity";
+import { IdentityClaims, SharedReceiptConflict, type IdentityClaim } from "./identity";
 import { IntakeInbox, derivedUuid, type StoredInboxItem } from "./inbox";
 import { SYNTHETIC_CONTACT_POLICY, type IntakeContactPolicy } from "./intake-contact-policy";
 import { deliverLeadAlertWithoutBlocking, leadAlertFor, type LeadNotifier } from "./lead-alert";
@@ -789,6 +789,29 @@ export class IntakeService {
     }
   }
 
+  private isMissingProspect(error: unknown): boolean {
+    return error instanceof IntakeError && (error.status === 404 || error.status === 410);
+  }
+
+  private createClaimProposal(inquiry: Inquiry): IdentityClaim {
+    return {
+      version: 1,
+      workspace: this.options.workspace,
+      email: inquiry.email,
+      create: {
+        method: "POST",
+        path: "/issues",
+        operation: randomUUID(),
+        body:
+          this.options.form?.kind === "waitlist"
+            ? this.waitlistCreateBody(inquiry)
+            : this.options.form
+              ? this.contactCreateBody(inquiry)
+              : this.demoCreateBody(inquiry),
+      },
+    };
+  }
+
   private async process(receipt: Receipt): Promise<void> {
     if (receipt.write?.method === "POST")
       throw new IntakeError(
@@ -831,30 +854,25 @@ export class IntakeService {
               email: receipt.inquiry.email,
               issueId: discovered.issue.id,
             };
-          const inquiry = receipt.inquiry;
-          return {
-            version: 1,
-            workspace: this.options.workspace,
-            email: inquiry.email,
-            create: {
-              method: "POST",
-              path: "/issues",
-              operation: randomUUID(),
-              body:
-                this.options.form?.kind === "waitlist"
-                  ? this.waitlistCreateBody(inquiry)
-                  : this.options.form
-                    ? this.contactCreateBody(inquiry)
-                    : this.demoCreateBody(inquiry),
-            },
-          };
+          return this.createClaimProposal(receipt.inquiry);
         });
         let record: IssueRecord;
-        if (claim.issueId)
-          record = (await this.options.request(
-            `/issues/${encodeURIComponent(claim.issueId)}`,
-          )) as IssueRecord;
-        else {
+        if (claim.issueId) {
+          try {
+            record = (await this.options.request(
+              `/issues/${encodeURIComponent(claim.issueId)}`,
+            )) as IssueRecord;
+          } catch (error) {
+            if (!this.isMissingProspect(error)) throw error;
+            await this.identities.retireIssue(
+              receipt.inquiry.email,
+              claim.issueId,
+              this.createClaimProposal(receipt.inquiry),
+            );
+            delete this.ledger.contacts[key];
+            continue;
+          }
+        } else {
           const create = claim.create!;
           record = (await this.options.request(create.path, {
             method: "POST",

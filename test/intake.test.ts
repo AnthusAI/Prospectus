@@ -303,3 +303,69 @@ test("an operation mismatch retains the same saved intent rather than retrying w
     await rm(directory, { recursive: true });
   }
 });
+
+test("a person whose prospect was deleted files a new prospect and a transient read failure changes nothing", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "prospectus-deleted-lead-"));
+  const records = new Map<string, IssueRecord>();
+  const creationOrder: string[] = [];
+  let readFailureStatus: number | undefined;
+  const request: IntakeOptions["request"] = async (path, init) => {
+    if (!init?.method) {
+      if (path.startsWith("/issues?")) return { issues: [...records.values()] };
+      if (readFailureStatus)
+        throw new IntakeError(readFailureStatus, "Private CRM operation was not confirmed.");
+      const found = records.get(path.slice("/issues/".length));
+      if (!found) throw new IntakeError(404, "Private CRM operation was not confirmed.", "not_found");
+      return structuredClone(found);
+    }
+    const body = JSON.parse(String(init.body));
+    if (init.method === "POST") {
+      const id = `prsp-example-${creationOrder.length + 1}`;
+      creationOrder.push(id);
+      const created = { issue: { id, ...body, status: "new", comments: [] }, revision: "1" } as IssueRecord;
+      records.set(id, structuredClone(created));
+      return created;
+    }
+    const existing = records.get(path.slice("/issues/".length))!;
+    existing.issue.custom = { ...existing.issue.custom, ...body.custom };
+    existing.revision = String(Number(existing.revision) + 1);
+    return structuredClone(existing);
+  };
+  const options = {
+    directory,
+    workspace: "test/prospectus",
+    owner: "seller",
+    siteId: "review",
+    formId: "demo",
+    request,
+    now: () => new Date("2026-10-16T10:00:00Z"),
+  };
+  const service = await openIntake(options);
+  try {
+    await service.submit(submission());
+    assert.deepEqual(creationOrder, ["prsp-example-1"]);
+
+    readFailureStatus = 503;
+    await service.submit(submission({ message: "Written during an outage" }));
+    assert.equal(creationOrder.length, 1);
+    assert.equal((records.get("prsp-example-1")!.issue.custom!.inquiries as unknown[]).length, 1);
+    readFailureStatus = undefined;
+
+    records.delete("prsp-example-1");
+    const afterDeletion = submission({ message: "Writing again after deletion" });
+    await service.submit(afterDeletion);
+    await service.submit(submission({ message: "Written during an outage" }));
+    assert.equal(creationOrder.length, 2);
+    assert.equal(records.has("prsp-example-1"), false);
+    const replacement = records.get("prsp-example-2")!;
+    assert.equal(replacement.issue.custom!.contact_email, "alex@example.invalid");
+    assert.ok(
+      (replacement.issue.custom!.inquiries as { message: string }[]).some(
+        (inquiry) => inquiry.message === "Writing again after deletion",
+      ),
+    );
+  } finally {
+    await service.close();
+    await rm(directory, { recursive: true });
+  }
+});
