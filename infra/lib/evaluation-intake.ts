@@ -38,6 +38,9 @@ export function intakeFormOriginsForMode(contactMode: IntakeContactMode): string
 
 /** Additive inquiry intake. Synthetic-only unless real contacts are explicitly enabled. Existing CRM routes stay private. */
 export class EvaluationIntake extends Construct {
+  readonly handler: lambda.Function;
+  readonly api: apigw.HttpApi;
+  readonly logGroup: logs.ILogGroup;
   readonly url: string;
   readonly waitlistBaseUrl?: string;
   readonly contactBaseUrl?: string;
@@ -205,6 +208,9 @@ export class EvaluationIntake extends Construct {
         })),
         ...pageRoutes,
       ]);
+    this.handler = handler;
+    this.api = api;
+    this.logGroup = logGroup;
     this.url = `${api.apiEndpoint}/intake/demo`;
     this.newsletterBaseUrl = newsletterForms.length ? `${api.apiEndpoint}/intake/newsletter` : undefined;
     this.waitlistBaseUrl = forms.some((form) => form.kind === "waitlist")

@@ -1,0 +1,34 @@
+{
+  "id": "kanbus-1f2363e7-9ca8-41c1-bbd9-abfbd5563204",
+  "title": "Decision: new AWS resources for wave 1",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-d16af2. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "task",
+  "status": "closed",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "5b26d68d-35b0-41b2-9e4f-5d65ff7ee493",
+      "author": "unknown",
+      "text": "DECIDED by Ryan on 2026-12-12: approved.",
+      "created_at": "2026-12-12T15:26:40.970513787Z",
+      "comment_type": "default"
+    }
+  ],
+  "created_at": "2026-12-12T15:26:40.941867097Z",
+  "updated_at": "2026-12-12T15:26:40.986624358Z",
+  "closed_at": "2026-12-12T15:26:40.986593418Z",
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

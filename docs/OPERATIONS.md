@@ -68,10 +68,36 @@ Each additive slice is switched by a checked-in file that the pipeline reads. Ch
 | `accounts/lab-verifier.json` | The Cyclotron lab verifier: the external role `cyclotron-lab-verifier` (created by Cyclotron in its own account) and one Allow in the API access policy for two routes; it trusts the sites in `accounts/papyrus-sites.json` and needs at least one. Enable only after Cyclotron has deployed the role and Ryan has approved the synthesized policy change | `enabled: false` |
 | `accounts/operator-grants.json` | Operators who may read the whole directory | one reviewed grant |
 | `infra/cli-sign-in.json` | Remote CLI sign-in (see [ARCHITECTURE.md](ARCHITECTURE.md#remote-cli-sign-in-cli-login)): the pages Lambda `prospectus-cli-pages`, its four `/cli/*` routes and the `/cli/<*>` rewrite on the Amplify app. `broker: null` deploys the pages unconfigured (`503`); the broker's function ARN and URL are committed only after its stack is approved and deployed | `enabled: true` with the `prospectus-cli-broker` outputs (step 3) |
+| `infra/operational-alarms.json` | Operations alarms: SNS topic `prospectus-operations`, one email subscription, CloudWatch alarms on the API and intake functions and HTTP APIs, and two intake log metric filters (see [Alarms](#alarms)); new persistent resources, so `approval` must be a non-empty recorded approval before `enabled` is true | `enabled: false`, `approval: null` |
 | `evaluation-deployment.json` | Inquiry intake runtime, its mode (`synthetic-only` or `real-contacts`) and `spamLabelling` (`shadow` or `label`, see [INTAKE_SPAM.md](INTAKE_SPAM.md)) | `enabled: false`, `synthetic-only` here; `main` carries `enabled: true`, `real-contacts` since the engage-page change |
 | `intake-forms.json` | App waitlist and contact forms (see [ARCHITECTURE.md](ARCHITECTURE.md#integrating-an-apps-waitlist) and [the contact form](ARCHITECTURE.md#integrating-an-apps-contact-form)); a form needs `enabled: true` plus a recorded `approval`, and the `real-contacts` runtime | `babulus-waitlist-v1` is `enabled: true` for `https://babulus.anth.us` only (Ryan approved 2026-10-20, recorded in the entry); it collects real contacts once deployed, and acceptance is a labelled test signup after deploy. `papyrus-waitlist-v1` and `papyrus-contact-v1` are `enabled: true` for `https://p.apyr.us` only (Ryan approved 2026-10-21, recorded in each entry); enabling them adds, per form, one route, one Lambda integration and permission, one route throttle and the `https://p.apyr.us` CORS origin, and the `IntakeContactBaseUrl` output once. Acceptance is a labelled test message after deploy. `papyrus-newsletter-v1` is `enabled: true` for `https://p.apyr.us` only (Ryan approved 2026-10-21, recorded in the entry); enabling it adds its signup route, the confirm and unsubscribe page routes, the SES identity, configuration set, DNS records and token key in [Newsletter sending](#newsletter-sending), and the `IntakeNewsletterBaseUrl` output. Acceptance is a labelled test signup after deploy and SES production access |
 
 Whether a flag is deployed is a fact about the cloud account, not the repository. Check the Amplify build history before claiming an activation is live. The anth.us engage form is not a working Prospectus intake until the intake runtime is deployed and the public form's endpoint and privacy notice settings in AnthusAI/Anth.us-Papyrus point at the `EvaluationIntakeUrl` output.
+
+### Alarms
+
+`infra/operational-alarms.json` switches a plain SNS topic, `prospectus-operations`, with one email subscription, plus the alarms below. The topic does not go through Caducus, so the watchdog does not depend on what it watches. Every alarm uses a five-minute period, treats missing data as not breaching, and notifies the topic on alarm and on recovery.
+
+| Alarm | Condition |
+| --- | --- |
+| `prospectus-api-errors`, `prospectus-intake-errors` | Lambda `Errors` sum at least 1 |
+| `prospectus-api-throttles`, `prospectus-intake-throttles` | Lambda `Throttles` sum at least 1 |
+| `prospectus-intake-slow` | intake Lambda `Duration` p99 at least 45000 ms in 2 of 3 periods |
+| `prospectus-crm-api-5xx`, `prospectus-intake-api-5xx` | HTTP API `5xx` sum at least 5 |
+| `prospectus-intake-deferred` | metric filter `Prospectus/Intake` `DeferredOrFailed` on the events `intake_deferred`, `review_deferred`, `ledger_unavailable`, `inbox_unavailable`, `inbox_mark_failed`, `local_capacity`; sum at least 1 |
+| `prospectus-lead-alert-not-sent` | metric filter `LeadAlertFailed` on the event `lead_alert_failed`; sum at least 1 |
+
+The usage dead-letter alarms also notify the topic. The construct accepts further alarms (`leadAlertAlarms`) for the lead alert Lambda; none is wired yet.
+
+The address is never in the repository. At deploy time the subscription endpoint resolves the SSM parameter named by `subscriberParameterName`. To enable:
+
+1. On the Mac, once: `aws ssm put-parameter --name /prospectus/operations/alarm-email --type String --value <address>`.
+2. Merge a one-line pull request that sets `enabled` to true and records the approval text.
+3. After the deploy, click the confirmation link SNS emails to that address. Until then no alarm mail arrives.
+
+Check after enabling: `aws cloudwatch set-alarm-state --alarm-name prospectus-intake-errors --state-value ALARM --state-reason test` should send an email, and a normal test inquiry should not.
+
+Failed deploys are not alarmed here: GitHub emails the person who triggered a failed workflow run, and the Mac verification session confirms that mail reaches the operator.
 
 ### Known manual hosting
 
@@ -216,6 +242,10 @@ The CSV (created new, mode 600) holds confirmed subscribers who have not unsubsc
 
 **Deletion requests.** Delete the subscription object for the address (its key is the hash in `NewsletterService.subscriptionHash`) and the prospect's `custom.newsletters` entry; leave the suppression object, which holds no address, so the address is still never mailed.
 
+### Lead alerts
+
+The `prospectus-lead-alerts` Lambda is invoked asynchronously by intake. A request it refuses, or an event it cannot publish, fails the invocation; after two retries the original request goes to the SQS queue `prospectus-lead-alert-failures` (kept 14 days). Two alarms report this: `prospectus-lead-alerts-errors` (any function error in five minutes) and `prospectus-lead-alert-failures-visible` (any message waiting in the queue). Read a queued request with the operator's own credentials (`aws sqs receive-message` on the queue URL), fix the cause, and delete or purge the message; messages are not retried automatically. Function logs carry the event id of each published alert, and for a refusal only the reason class and inquiry kind.
+
 ## Verification
 
 Run from the repository root after building the pinned Kanbus UI (see [README.md](../README.md#development)):
@@ -243,13 +273,42 @@ Run from the repository root after building the pinned Kanbus UI (see [README.md
 
 Local previews and proofs use only synthetic data: `npm run preview:local` for loopback, `npm run preview:lan` for an explicitly chosen private network.
 
+## After every promotion
+
+Run these on the Mac, signed in to the AWS CLI. Cloud threads and CI cannot run them.
+
+1. Approve the production environment on the promotion's `deploy` job in GitHub Actions.
+2. Wait for the Amplify job for `main` in app `d15sc1sptohtqb` to finish successfully.
+3. Run the smoke check from the repository root: `AWS_PROFILE=papyrus-production node --import tsx scripts/smoke-production.ts`. It is read-only and prints one `PASS` or `FAIL` line with a reason code per check, never contact data, and exits 1 on any `FAIL`:
+   - `prospect_list` and `prospect_read`: the deployed CRM API returns a prospect list, and reading the first prospect returns the same id with a revision.
+   - `function_settings`: `PROSPECTUS_INTAKE_CONTACT_MODE` and `PROSPECTUS_INTAKE_SPAM_LABELLING` on `prospectus-intake-evaluation` equal `mode` and `spamLabelling` in `evaluation-deployment.json`, and `PROSPECTUS_LEAD_ALERT_FUNCTION` is present exactly when `lead-alerts-deployment.json` is enabled.
+   - `deployed_commit`: the Amplify job's commit id is printed next to `git rev-parse origin/main` and the check fails if they differ.
+4. When an inquiry should be proven end to end, run it once more with `--submit`, with `PROSPECTUS_SMOKE_EMAIL` set to an address you control and `PROSPECTUS_INTAKE_URL` set to the `EvaluationIntakeUrl` stack output (or `PROSPECTUS_BACKEND_STACK` set to read it). It posts one inquiry named "TEST smoke check" with the origin `https://anth.us`, expects a 202, waits up to 60 seconds for the prospect and prints only its id. Reject that prospect in the Leads screen afterwards.
+5. If any line is `FAIL`, follow Rollback below.
+
+Without AWS credentials the script prints a clear message, exits 1 and writes nothing.
+
 ## Rollback
 
 - Frontend: redeploy a prior commit through the Amplify `main` pipeline. Commit `13155d7` is the recorded earlier central checkpoint. Keep accepted data and intake control objects when rolling back application code.
 - Intake spam labelling: set `spamLabelling` back to `shadow` in `evaluation-deployment.json`. Stored spam results and existing labels stay; new likely spam is scored but not labelled.
 - Intake: set `enabled` to `false` in `evaluation-deployment.json`. This removes the additive route and output and restores the prior frontend. Accepted records and shared controls are preserved and not purged. Intake claims must survive rollback and catalog rebuild.
 - Accounts: set `enabled` to `false` in `accounts/deployment.json`; canonical account and identity files remain in S3. Removing an operator grant or a site entry denies that principal on the next deployment without touching memberships.
+- Bad release: open a pull request to `main` that reverts the promotion merge commit (`git revert -m 1 <merge commit>`). Never force push. CI and the production approval apply to the revert like any promotion; run the smoke check afterwards. Then revert the same change on `develop`, or fix forward there. Data written by the bad release is not rolled back. Infrastructure that a revert removes follows each resource's removal policy, so retained resources stay until someone deletes them.
 - Never use old proof branches or DNS setup artifacts to recreate a second CRM.
+
+## Test workspace proposal
+
+Design only; nothing here is built. Today every check meets production data, so new code is tried with labelled records (see the smoke check above). A test workspace would give risky changes somewhere safe to run first.
+
+- **Shape.** A second workspace beside `cyclotron/prospectus` (`PROJECT_NAMESPACE` in `infra/lib/scope.ts`), for example `cyclotron/prospectus-test`, in the same bucket and Kanbus catalog under its own key prefix.
+- **Lambdas.** Functions that receive the namespace from configuration at synthesis time (the canonical API and the intake Lambdas in `infra/lib/prospectus-backend.ts` and `infra/lib/evaluation-intake.ts`) would need either a second deployment configured with the test namespace, or a per-request namespace chosen from a verified Cognito group. A second deployment is simpler and cannot cross over; a per-request namespace is cheaper but puts the choice in request handling.
+- **Access.** A Cognito group for the test workspace (the pattern of `KANBUS_BOARD_GROUP`, `kanbus:<namespace>`), granted only to operators.
+- **Local development.** `scripts/dev-cloud.ts` would default to the test workspace and need an explicit flag to run against production data.
+- **Cost.** Idle cost is small: S3 objects, Cognito group membership and idle Lambdas are billed by use. A second deployment adds a second set of functions, routes and alarms to keep in step. This is an estimate; check it against the account's bill before approving.
+- **What it would not cover.** IAM policies, API Gateway routes and other account-level settings are shared, so changes to them still meet production first.
+
+Open question for Ryan, recorded in the decision issue "Decision: build a test workspace or keep testing with labelled records in production": build the test workspace, or keep testing with labelled records in production?
 
 ## Tracking and process
 

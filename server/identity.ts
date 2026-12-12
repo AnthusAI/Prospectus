@@ -88,6 +88,25 @@ export class IdentityClaims {
     }
     throw new Error("Identity claim is busy; retry the receipt.");
   }
+  async retireIssue(email: string, issueId: string, proposal: IdentityClaim): Promise<IdentityClaim> {
+    const key = this.key(email);
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const object = await this.store.getControl(key);
+      if (!object) throw new Error("Identity claim disappeared; do not recreate it while intake is active.");
+      const claim = this.decode(object, email);
+      if (claim.issueId !== issueId) return claim;
+      try {
+        return this.decode(
+          await this.store.putControl(key, JSON.stringify(proposal), { revision: object.revision }),
+          email,
+        );
+      } catch (error) {
+        if (!(error instanceof ControlConflict)) throw error;
+        await new Promise((resolve) => setTimeout(resolve, Math.min(2 ** attempt, 64)));
+      }
+    }
+    throw new Error("Identity replacement is busy; retry the receipt.");
+  }
   async publishIssue(email: string, issueId: string): Promise<void> {
     const key = this.key(email);
     for (let attempt = 0; attempt < 10; attempt++) {

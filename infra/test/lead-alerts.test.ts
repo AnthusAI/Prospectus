@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as cdk from "aws-cdk-lib";
 import * as lambda from "aws-cdk-lib/aws-lambda";
-import { Template } from "aws-cdk-lib/assertions";
+import { Match, Template } from "aws-cdk-lib/assertions";
 import { EvaluationIntake } from "../lib/evaluation-intake";
 
 const synthesize = (withLeadAlerts: boolean) => {
@@ -46,4 +46,57 @@ test("lead-alert code adds a Python function that may only put events, invoked a
         !JSON.stringify(statement.Action).includes("ses:"),
         "alert emitter does not send mail itself",
       );
+});
+
+test("failed or refused alerts go to an encrypted, retained queue and raise two alarms", () => {
+  const template = synthesize(true);
+  template.hasResourceProperties("AWS::SQS::Queue", {
+    QueueName: "prospectus-lead-alert-failures",
+    SqsManagedSseEnabled: true,
+    MessageRetentionPeriod: 14 * 24 * 60 * 60,
+  });
+  const queues = template.findResources("AWS::SQS::Queue");
+  for (const queue of Object.values(queues) as any[]) {
+    assert.equal(queue.DeletionPolicy, "Retain");
+    assert.equal(queue.UpdateReplacePolicy, "Retain");
+  }
+  template.hasResourceProperties("AWS::SQS::QueuePolicy", {
+    PolicyDocument: {
+      Statement: Match.arrayWith([
+        Match.objectLike({ Effect: "Deny", Condition: { Bool: { "aws:SecureTransport": "false" } } }),
+      ]),
+    },
+  });
+  template.hasResourceProperties("AWS::Lambda::EventInvokeConfig", {
+    MaximumRetryAttempts: 2,
+    DestinationConfig: { OnFailure: { Destination: Match.anyValue() } },
+  });
+  template.hasResourceProperties("AWS::IAM::Policy", {
+    PolicyDocument: {
+      Statement: Match.arrayWith([
+        Match.objectLike({
+          Action: ["sqs:SendMessage", "sqs:GetQueueAttributes", "sqs:GetQueueUrl"],
+          Effect: "Allow",
+        }),
+      ]),
+    },
+  });
+  template.hasResourceProperties("AWS::CloudWatch::Alarm", {
+    AlarmName: "prospectus-lead-alerts-errors",
+    MetricName: "Errors",
+    Namespace: "AWS/Lambda",
+    Statistic: "Sum",
+    Period: 300,
+    Threshold: 1,
+    TreatMissingData: "notBreaching",
+  });
+  template.hasResourceProperties("AWS::CloudWatch::Alarm", {
+    AlarmName: "prospectus-lead-alert-failures-visible",
+    MetricName: "ApproximateNumberOfMessagesVisible",
+    Namespace: "AWS/SQS",
+    Statistic: "Maximum",
+    Period: 300,
+    Threshold: 1,
+    TreatMissingData: "notBreaching",
+  });
 });

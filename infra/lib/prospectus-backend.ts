@@ -19,6 +19,7 @@ import type { SpamLabelling } from "../../server/intake-spam-mode";
 import type { IntakeFormConfig } from "../../server/intake-forms";
 import { throttleRoutes, throttleStageDefault } from "./throttle-routes";
 import { PortalHosting } from "./portal-hosting";
+import { OperationalAlarms, type OperationalAlarmsOptions } from "./operational-alarms";
 import {
   APP_ORIGINS,
   KANBUS_BOARD_GROUP,
@@ -45,6 +46,7 @@ export class ProspectusBackend extends Construct {
     intakeSpamLabelling: SpamLabelling = "shadow",
     cliSignIn?: CliSignInOptions,
     leadAlertsCode?: lambda.Code,
+    operationalAlarms?: OperationalAlarmsOptions,
   ) {
     super(scope, id);
     cdk.Tags.of(this).add("anthus:project", "Prospectus");
@@ -365,6 +367,7 @@ export class ProspectusBackend extends Construct {
       portalApiUrl = `${portalApi.apiEndpoint}/api/saas`;
       portalApiOrigin = portalApi.apiEndpoint;
     }
+    let intakeForAlarms: EvaluationIntake | undefined;
     const outputs: Record<string, string> = {
       AppUrl: appUrl,
       ApiUrl: api.apiEndpoint,
@@ -389,6 +392,7 @@ export class ProspectusBackend extends Construct {
         intakeSpamLabelling,
         leadAlertsCode,
       );
+      intakeForAlarms = intake;
       outputs.EvaluationIntakeUrl = intake.url;
       if (intake.waitlistBaseUrl) outputs.IntakeWaitlistBaseUrl = intake.waitlistBaseUrl;
       if (intake.contactBaseUrl) outputs.IntakeContactBaseUrl = intake.contactBaseUrl;
@@ -413,6 +417,16 @@ export class ProspectusBackend extends Construct {
       outputs.PortalBucketName = hosting.bucket.bucketName;
       outputs.PortalDistributionId = hosting.distribution.distributionId;
     }
+    if (operationalAlarms)
+      new OperationalAlarms(this, "OperationalAlarms", {
+        ...operationalAlarms,
+        apiFunction: backend,
+        apiGateway: api,
+        intake: intakeForAlarms
+          ? { handler: intakeForAlarms.handler, api: intakeForAlarms.api, logGroup: intakeForAlarms.logGroup }
+          : undefined,
+        existingAlarms: accountsPlane?.usageDeadLetterAlarms,
+      });
     this.outputs = outputs;
   }
 }

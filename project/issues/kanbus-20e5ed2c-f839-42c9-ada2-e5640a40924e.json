@@ -3,7 +3,7 @@
   "title": "Notify via Caducus on a new lead that looks real",
   "description": "Fire once per newly filed prospect (not replays, not a later message from an existing prospect) for a demo/contact inquiry with spam_verdict clean. Uncertain sends a lower-severity needs-review alert. Idempotent on inquiry id. Skip leads whose custom.lead_review is rejected once kanbus-76c4c3 lands. Payload carries no more PII than needed.",
   "type": "task",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
@@ -12,10 +12,18 @@
     "notifications"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "469530e9-cae6-4212-bca2-c90a82139bb6",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: shipped in PR 161 and PR 162 on 2026-12-11.",
+      "created_at": "2026-12-12T15:51:44.415586059Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-11T12:02:08.635748Z",
-  "updated_at": "2026-12-11T12:17:18.539747Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.432190069Z",
+  "closed_at": "2026-12-12T15:51:44.432153532Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}

@@ -1,0 +1,27 @@
+{
+  "id": "kanbus-4d6b90d9-cef8-4179-97d7-7e0ab0a60506",
+  "title": "Lead alerts: delivery follow-up",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-c9db4f. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: one Sonnet 5.5 worker.\nStage and order: see the labels and the blocked-by links on this issue.\n\nWorker: Sonnet 5.5. Branch from origin/develop, pull request to develop, unless the private issue says otherwise. Describe the change by what it adds.",
+  "type": "bug",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-3",
+    "wave-1",
+    "owner-worker"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:40.425824234Z",
+  "updated_at": "2026-12-12T15:26:40.439782804Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

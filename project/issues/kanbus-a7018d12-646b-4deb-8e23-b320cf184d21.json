@@ -1,0 +1,26 @@
+{
+  "id": "kanbus-a7018d12-646b-4deb-8e23-b320cf184d21",
+  "title": "Mac session A: lead alert delivery check",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-1ea41b. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan's Mac through Remote Control.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-2",
+    "owner-mac"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:40.337156653Z",
+  "updated_at": "2026-12-12T15:26:40.351513573Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

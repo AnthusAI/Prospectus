@@ -1,4 +1,12 @@
 Feature: A website inquiry becomes an actionable private prospect
+  Scenario: A person whose prospect was deleted can write again
+    Given a filed inquiry whose prospect was then deleted
+    When the same address files a new inquiry
+    Then a new prospect is created for that address
+    And the identity claim points to the new prospect
+    And the earlier claim target is not recreated
+    And two simultaneous inquiries from that address create exactly one prospect
+
   Scenario: Capture a synthetic demo request
     Given the local review form and an empty real Kanbus project
     When a visitor submits a valid example.invalid demo inquiry

@@ -6,6 +6,7 @@ import { parseIntakeFormRegistry } from "../server/intake-forms";
 import { spamLabellingForMode } from "../server/intake-spam-mode";
 import { portalHostingDeployment } from "../infra/lib/portal-deployment";
 import { cliSignInDeployment } from "../infra/lib/cli-sign-in-deployment";
+import { operationalAlarmsDeployment } from "../infra/lib/operational-alarms-deployment";
 import { createProspectusBackend } from "./create-backend";
 const evaluation = JSON.parse(readFileSync(resolve("evaluation-deployment.json"), "utf8"));
 const intakeContactMode = evaluation.mode === "real-contacts" ? "real-contacts" : "synthetic-only";
@@ -65,4 +66,5 @@ createProspectusBackend(
   intakeSpamLabelling,
   cliSignIn ? { ...cliSignIn, code: Code.fromAsset(cliPages) } : undefined,
   leadAlerts.enabled && evaluation.enabled ? () => Code.fromAsset(leadAlertsArtifact) : undefined,
+  operationalAlarmsDeployment() ?? undefined,
 );

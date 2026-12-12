@@ -21,7 +21,7 @@ export function LeadReviewPanel({
   busy: boolean;
   write: Write;
 }) {
-  const review = leadReview(record.issue);
+  const review = leadReview(record.issue, configuration.initial_status);
   const decide = (status: LeadReviewStatus) =>
     void write(() =>
       api.update(record.issue.id, record.revision, leadReviewChanges(record.issue, status, configuration)),

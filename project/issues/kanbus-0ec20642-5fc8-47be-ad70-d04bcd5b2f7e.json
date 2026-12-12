@@ -22,10 +22,17 @@
         "model": "claude-opus-5-5",
         "name": "drift-fix-20261020"
       }
+    },
+    {
+      "id": "03c63c09-1e77-4796-93ab-5422bc606208",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: phase A merged in PR 59 and phase B in PR 60 on 2026-10-20. Steps 3 (verify sign-in, intake and board load) and 4 (remove the old group, needs Ryan's approval) are not recorded as done; both need a Mac check. Left in progress for that.",
+      "created_at": "2026-12-12T15:51:44.580534145Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-20T10:47:30.770257Z",
-  "updated_at": "2026-10-20T13:16:58.629614Z",
+  "updated_at": "2026-12-12T15:51:44.580556780Z",
   "closed_at": null,
   "agent": {
     "platform": "claude-code",
