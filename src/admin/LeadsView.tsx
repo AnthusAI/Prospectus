@@ -1,22 +1,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Configuration, IssueRecord, KanbusClient } from "../client";
+import type { Configuration, IssuePage, IssueRecord, KanbusClient } from "../client";
 import {
   LEAD_REVIEW_FILTERS,
   bulkOutcomeMessage,
+  LEAD_LOAD_CAP,
   deleteConfirmationText,
   deleteLeads,
+  deleteNeedsTypedCount,
   deletableRecords,
   filterCounts,
   leadReview,
   likelySpamSelectionIds,
   matchesFilter,
   reviewLeads,
+  typedCountMatches,
   type LeadReviewFilter,
   type LeadReviewStatus,
 } from "../lead-review";
 import { websiteInquiries } from "../prospect";
 import { spamSummary } from "../spam-review";
 import { Eyebrow } from "../shared/ui";
+
+const LEAD_LOAD_PAGE_SIZE = 100;
 
 const REVIEW_TEXT: Record<LeadReviewStatus, string> = {
   unreviewed: "Needs review",
@@ -56,48 +61,71 @@ export function LeadsView({
   onNotice: (message: string) => void;
 }) {
   const [records, setRecords] = useState<IssueRecord[]>([]);
-  const [cursor, setCursor] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [capped, setCapped] = useState(false);
+  const [confirmingLargeDelete, setConfirmingLargeDelete] = useState(false);
+  const [typedDeleteCount, setTypedDeleteCount] = useState("");
   const [filter, setFilter] = useState<LeadReviewFilter>("needs_review");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [working, setWorking] = useState(false);
   const [reloadCount, setReloadCount] = useState(0);
   const requestSequence = useRef(0);
 
-  const refresh = useCallback(
-    async (next?: string) => {
-      const sequence = ++requestSequence.current;
-      try {
-        const result = await api.issues({
+  const initialStatus = configuration.initial_status;
+
+  const refresh = useCallback(async () => {
+    const sequence = ++requestSequence.current;
+    setLoading(true);
+    setCapped(false);
+    const collected: IssueRecord[] = [];
+    let next: string | null = null;
+    try {
+      do {
+        const result: IssuePage = await api.issues({
           type: "prospect",
           search,
-          limit: 100,
+          limit: LEAD_LOAD_PAGE_SIZE,
           ...(next ? { cursor: next } : {}),
         });
         if (requestSequence.current !== sequence) return;
-        setRecords((previous) => (next ? [...previous, ...result.issues] : result.issues));
-        setCursor(result.next_cursor);
+        collected.push(...result.issues);
+        next = result.next_cursor;
+        setRecords([...collected]);
         setLoaded(true);
-      } catch (cause) {
-        if (requestSequence.current === sequence) onError((cause as Error).message);
+      } while (next && collected.length < LEAD_LOAD_CAP);
+      setCapped(Boolean(next));
+      setLoading(false);
+    } catch (cause) {
+      if (requestSequence.current === sequence) {
+        setLoading(false);
+        onError((cause as Error).message);
       }
-    },
-    [api, search, onError],
-  );
+    }
+  }, [api, search, onError]);
   useEffect(() => {
     void refresh();
   }, [refresh, version, reloadCount]);
 
-  const counts = useMemo(() => filterCounts(records.map((record) => record.issue)), [records]);
+  const counts = useMemo(
+    () =>
+      filterCounts(
+        records.map((record) => record.issue),
+        initialStatus,
+      ),
+    [records, initialStatus],
+  );
   const shown = useMemo(
-    () => records.filter((record) => matchesFilter(record.issue, filter)),
-    [records, filter],
+    () => records.filter((record) => matchesFilter(record.issue, filter, initialStatus)),
+    [records, filter, initialStatus],
   );
   const selectedRecords = useMemo(
     () => shown.filter((record) => selectedIds.has(record.issue.id)),
     [shown, selectedIds],
   );
   const deletableSelected = deletableRecords(selectedRecords);
+  const bulkDisabled = working || loading;
+  const largeDeletePending = confirmingLargeDelete && deleteNeedsTypedCount(deletableSelected.length);
   const allShownSelected = shown.length > 0 && selectedRecords.length === shown.length;
 
   const toggle = (id: string) =>
@@ -118,8 +146,17 @@ export function LeadsView({
     setReloadCount((value) => value + 1);
   }
 
+  function startDelete() {
+    if (deleteNeedsTypedCount(deletableSelected.length)) {
+      setTypedDeleteCount("");
+      setConfirmingLargeDelete(true);
+      return;
+    }
+    if (window.confirm(deleteConfirmationText(deletableSelected.length))) void deleteSelected();
+  }
+
   async function deleteSelected() {
-    if (!window.confirm(deleteConfirmationText(deletableSelected.length))) return;
+    setConfirmingLargeDelete(false);
     setWorking(true);
     const outcome = await deleteLeads(api, deletableSelected);
     setWorking(false);
@@ -158,7 +195,7 @@ export function LeadsView({
         <button
           type="button"
           className="one-button small"
-          disabled={working || shown.length === 0}
+          disabled={bulkDisabled || shown.length === 0}
           onClick={() =>
             setSelectedIds(new Set(allShownSelected ? [] : shown.map((record) => record.issue.id)))
           }
@@ -168,15 +205,15 @@ export function LeadsView({
         <button
           type="button"
           className="one-button small"
-          disabled={working}
-          onClick={() => setSelectedIds(new Set(likelySpamSelectionIds(shown)))}
+          disabled={bulkDisabled}
+          onClick={() => setSelectedIds(new Set(likelySpamSelectionIds(shown, initialStatus)))}
         >
           Select all likely spam
         </button>
         <button
           type="button"
           className="one-button small"
-          disabled={working || selectedRecords.length === 0}
+          disabled={bulkDisabled || selectedRecords.length === 0}
           onClick={() => void reviewSelected("accepted", "Accepted")}
         >
           Accept selected ({selectedRecords.length})
@@ -184,7 +221,7 @@ export function LeadsView({
         <button
           type="button"
           className="one-button small"
-          disabled={working || selectedRecords.length === 0}
+          disabled={bulkDisabled || selectedRecords.length === 0}
           onClick={() => void reviewSelected("rejected", "Rejected")}
         >
           Reject selected ({selectedRecords.length})
@@ -193,13 +230,45 @@ export function LeadsView({
           <button
             type="button"
             className="one-button small"
-            disabled={working || deletableSelected.length === 0}
-            onClick={() => void deleteSelected()}
+            disabled={bulkDisabled || deletableSelected.length === 0}
+            onClick={startDelete}
           >
             Delete forever ({deletableSelected.length})
           </button>
         )}
       </div>
+      {largeDeletePending && (
+        <form
+          className="one-spam-actions"
+          aria-label="Confirm delete forever"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (typedCountMatches(typedDeleteCount, deletableSelected.length)) void deleteSelected();
+          }}
+        >
+          <label>
+            {`Type ${deletableSelected.length} to delete ${deletableSelected.length} rejected leads forever. This cannot be undone.`}
+            <input
+              value={typedDeleteCount}
+              inputMode="numeric"
+              autoComplete="off"
+              onChange={(event) => setTypedDeleteCount(event.target.value)}
+            />
+          </label>
+          <button
+            type="submit"
+            className="one-button small"
+            disabled={!typedCountMatches(typedDeleteCount, deletableSelected.length)}
+          >
+            {`Delete ${deletableSelected.length} leads forever`}
+          </button>
+          <button type="button" className="one-button small" onClick={() => setConfirmingLargeDelete(false)}>
+            Cancel
+          </button>
+        </form>
+      )}
+      {loading && loaded && <p role="status">{`Loading leads… ${records.length} so far`}</p>}
+      {capped && <p role="status">{`Showing the first ${LEAD_LOAD_CAP.toLocaleString("en-US")} leads`}</p>}
       {loaded ? (
         <table className="one-table" aria-label="Leads">
           <thead>
@@ -216,7 +285,7 @@ export function LeadsView({
           </thead>
           <tbody>
             {shown.map((record) => {
-              const review = leadReview(record.issue);
+              const review = leadReview(record.issue, initialStatus);
               const company = String(record.issue.custom?.company ?? "");
               return (
                 <tr key={record.issue.id}>
@@ -254,11 +323,6 @@ export function LeadsView({
         <p role="status">Loading leads…</p>
       )}
       {loaded && shown.length === 0 && <p className="one-muted">No leads match this filter.</p>}
-      {cursor && (
-        <button type="button" className="one-button one-loadmore" onClick={() => void refresh(cursor)}>
-          Load more
-        </button>
-      )}
     </main>
   );
 }
