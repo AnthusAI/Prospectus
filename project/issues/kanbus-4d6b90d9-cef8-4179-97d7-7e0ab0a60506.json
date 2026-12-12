@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-4d6b90d9-cef8-4179-97d7-7e0ab0a60506",
+  "title": "Lead alerts are unproven end to end and fail silently",
+  "description": "server/intake.ts alertOperatorsOfNewLead marks the receipt alerted before delivery, in a per-request temp ledger, so a failed alert is never retried. The prospectus-lead-alerts Lambda is invoked asynchronously with two retries, no on-failure destination and no alarm; a refused event returns normally. The Caducus listener drops lead.new until Papyrus registers the kind (kanbus-ab568d, still open), and EventBridge accepts unmatched events, so every step reports success while no email is sent. Do: run the acceptance test from kanbus-ab568d (a labelled test demo lead on anth.us produces one operator email); add an on-failure destination and a CloudWatch alarm on the Lambda's errors and on refused events; log a metric per published alert. Infra changes need Ryan's approval of the change set. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "bug",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "a765e4b6-32f4-412c-8690-6a59b53ff80d",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Three parts.\n\nPart A, Ryan on his Mac (session A, with kanbus-4ce1e4): prove or disprove delivery today. After a test inquiry, read only: aws logs tail /aws/lambda/prospectus-lead-alerts (expect one invocation and no 'lead alert refused'); aws events list-rules on the default bus and check a rule matches source anthus.prospectus; check the Caducus listener's log for the lead.new kind. If the kind is unregistered, the fix is on the Papyrus side: push kanbus-ab568d through kanbus-2755969c.\n\nPart B, Sonnet worker, wave 1, branch fix/kanbus-4d6b90-lead-alert-failures (infra and Python only, no overlap with server/intake.ts):\n- infra/lib/lead-alerts.ts: add an SQS queue as the Lambda's onFailure destination (14 day retention, SSE), sqs:SendMessage on it for the role, and two CloudWatch alarms: function Errors >= 1 in 5 minutes, and queue ApproximateNumberOfMessagesVisible >= 1. Alarm action is the SNS topic from kanbus-01dec1 (if that has not merged, create the alarms without an action and let 01dec1 attach it).\n- lead-alerts/lead_alert_handler.py: a refused request should raise after logging, not return normally, so it reaches the failure queue. Keep the log free of name and message text. Emit one log line per published event with the event id only.\n- Tests: infra/test/lead-alerts.test.ts (queue, alarm, policy assertions), lead-alerts/tests/test_lead_alert_handler.py, features/lead-alerts.feature.\n- New queue, alarms and a policy statement are new persistent resources: the PR description must list the synthesized changes for Ryan's approval before promotion.\n\nPart C, in kanbus-580466's worker (same lines of server/intake.ts): set receipt.leadAlerted only after delivery succeeds, and report lead_alert_failed with the inquiry id hash so a failure can be matched to a lead.\n\nReal backend test (Mac session B, after promotion): one test inquiry produces one email; then temporarily send a malformed test event to the Lambda with aws lambda invoke --invocation-type Event and confirm a message lands in the failure queue and the alarm fires; purge the queue.\n\nOrder: Part A now. Part B parallel in wave 1. Part C after kanbus-6065fd.\n",
+      "created_at": "2026-12-12T14:54:22.341912161Z",
+      "comment_type": "default"
+    }
+  ],
+  "created_at": "2026-12-12T14:48:36.060527509Z",
+  "updated_at": "2026-12-12T14:54:22.341933219Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-2b3de72c-7bd7-4426-b9b1-9f825f4ff357",
+  "title": "Leads list: counts, bulk selection and undo are wrong in several cases",
+  "description": "src/admin/LeadsView.tsx and src/lead-review.ts: (1) filter counts and Select all likely spam cover only loaded pages (100 per page); (2) rejecting clears custom.next_follow_up_at and undo does not restore it; (3) every existing prospect, including current customers, defaults to Needs review, so Select all shown then Reject would close real deals; (4) rejected spam shares the Closed status with lost deals. Do: load all pages or count on the server before enabling bulk actions; store the follow-up date in lead_review and restore it on undo; backfill accepted for prospects past the New stage (one-time, Ryan's Mac); exclude rejected leads from pipeline reports. Note for later: only-rejected-can-be-deleted is enforced in the browser only. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "bug",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "5eaba5d7-040e-4410-8728-89600dcaf547",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Wave 1, one Sonnet worker, branch fix/kanbus-2b3de7-leads-list. Browser code only; no file overlap with the intake fixes.\n\n1. Follow-up date lost on undo (src/lead-review.ts leadReviewChanges): store previous_follow_up_at beside previous_status in custom.lead_review when rejecting, and restore it on undo when the current value is null. Extend LeadReview and test/lead-review.test.ts.\n2. Counts and bulk selection over loaded pages only (src/admin/LeadsView.tsx): on open, follow next_cursor until exhausted (cap 2,000 records, show 'Showing first 2,000' beyond that), with a progress line; disable the bulk buttons until loading finishes. Remove the Load more button. A server-side count is not available without a Kanbus API change, so do not wait for one.\n3. Existing prospects default to Needs review: treat a prospect with no custom.lead_review whose status is not the initial status, or which has no website inquiry (websiteInquiries in src/prospect.ts is empty, so it was created by hand), as accepted in leadReview(). This is a read-side default, so no data backfill and no Mac step is needed. Add cases to test/lead-review.test.ts and features/lead-review.feature.\n4. Rejected spam counted as lost deals: check src/admin for views that count the 'lost' status (PipelineView, TodayView, any report) and exclude records whose lead_review is rejected; if none count it today, record that here and close this item.\n5. Safety on bulk delete: replace window.confirm with a typed confirmation of the count when more than 10 leads are selected.\n6. Not in scope, note only: server-side enforcement of 'only rejected can be deleted' needs a Kanbus API policy hook; file separately when staff grows.\n\nTests: npm test (test/lead-review.test.ts, test/lead-page.test.ts), plus a Playwright case under test/browser with page.route stubs for two pages of results.\nReal backend test (Mac session B, or Ryan in the browser): reject then undo a test lead with a follow-up date; confirm the date returns. Confirm current customers no longer show under Needs review.\n",
+      "created_at": "2026-12-12T14:54:22.297497054Z",
+      "comment_type": "default"
+    }
+  ],
+  "created_at": "2026-12-12T14:48:36.180448632Z",
+  "updated_at": "2026-12-12T14:54:22.297515843Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

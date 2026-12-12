@@ -1,0 +1,33 @@
+{
+  "id": "kanbus-dec99f29-e1ab-4845-8bed-16230f7d1cd0",
+  "title": "Rehearse a restore of a deleted prospect and write the runbook",
+  "description": "The records bucket is versioned and the catalog has point-in-time recovery, in one account and region, and no restore has been tried. Bulk delete in the Leads screen makes one likely. Do, on Ryan's Mac with a labelled test lead: delete it, restore it from S3 versions, confirm the catalog and the app show it again, time it, and write the steps into docs/OPERATIONS.md. Also record whether an offline copy of the site-subject secret should exist, since it cannot be regenerated. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [
+    {
+      "target": "kanbus-4ce1e485-2ccd-447f-894b-aa102988c4c1",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [
+    {
+      "id": "22514051-2fe5-46a6-89a1-22ccfb64675d",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Ryan on his Mac in session B (about 30 minutes), after kanbus-4ce1e4 has shown what a delete leaves behind. A Sonnet worker writes the runbook from the recorded steps.\n\nDrill, on one labelled test lead\n1. Note its issue id and object key, then delete it forever in the Leads screen. Start a timer.\n2. Restore: if the delete left a delete marker, remove the marker (aws s3api delete-object with the marker's version id); if the API overwrote the object, copy the previous version over the current one (aws s3api copy-object with the source version id). Do the same for any event or index objects the API wrote for that issue.\n3. Catalog: check whether the prospectus-catalog row returns by itself; if not, find and run the Kanbus catalog rebuild for one path (the worker identifies the command from the pinned Kanbus source in .build/kanbus before the session).\n4. Confirm the lead opens in prospectus.anth.us with its history. Stop the timer.\n5. Decide the secret question: store an offline copy of /prospectus/central-accounts/site-subject/v1 (for example in Ryan's password manager) or accept that losing it orphans every reader. Record the decision, never the value.\n\nWorker output: docs/OPERATIONS.md 'Restoring a deleted record' with the exact commands and the measured time, and a note on how the 90-day version expiry proposed in kanbus-62b67c bounds it.\nDepends on: kanbus-4ce1e4. Pairs with kanbus-62b67c (the retention period is the restore window).\n",
+      "created_at": "2026-12-12T14:54:22.418238904Z",
+      "comment_type": "default"
+    }
+  ],
+  "created_at": "2026-12-12T14:48:36.197155902Z",
+  "updated_at": "2026-12-12T14:54:22.470752254Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

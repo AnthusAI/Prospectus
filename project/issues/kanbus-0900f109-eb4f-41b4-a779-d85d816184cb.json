@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-0900f109-eb4f-41b4-a779-d85d816184cb",
+  "title": "Restate the priority order and stop starting epics until the core loop is proven live",
+  "description": "The 2026-10-17 order kept billing and closure design-only until sign-in, intake and invitations were live. Since then quota, billing with Stripe, cost accounting, CLI sign-in, newsletter and the lab verifier were built, while the end-to-end proof kanbus-6cf11d is still in progress and invitations kanbus-b2ddb4 is in the backlog. 13 epics are unfinished. Decision for Ryan: confirm a new order, or pause new epics until three things are each demonstrated live once: sign-in to account to product access; inquiry to alert to reply; invitation to membership. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "ff092de2-45d2-40e0-bc1c-d0409adeb832",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). A decision for Ryan, no worker. Recommended order, to confirm or change:\n\n1. Safety of what is live: kanbus-20f796 priority 1 items (this epic).\n2. Prove three loops live, once each, with a recorded acceptance run: (a) sign-in to account to product access, kanbus-6cf11d; (b) inquiry to alert to reply, kanbus-4d6b90 and 580466; (c) invitation to membership, kanbus-b2ddb4 and 031445.\n3. Only then resume: billing with Stripe (kanbus-a78bcd), cost accounting (kanbus-bb0b6c), API-created Papyrus deployments (kanbus-b770c2).\nParked until a customer asks: custom domains, bring-your-own Google client, CLI extensions.\n\nMechanics once Ryan answers: the coordinator sets priorities with kbs on the epics above, moves parked epics to backlog, and rewrites the 'Priority order' line in project memory. Rule to add to AGENTS.md: at most three epics in progress; a new epic starts only when one closes.\n",
+      "created_at": "2026-12-12T14:54:22.234192095Z",
+      "comment_type": "default"
+    }
+  ],
+  "created_at": "2026-12-12T14:48:36.229902884Z",
+  "updated_at": "2026-12-12T14:54:22.234209842Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
