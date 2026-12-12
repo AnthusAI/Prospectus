@@ -47,7 +47,15 @@ Feature: Operators are alerted once to each new lead that looks real
     Then one "Notification Requested" event of kind "lead.new" and source "anthus.prospectus" is put on the event bus
     And its event id is derived from the inquiry id so a retry is the same event
 
-  Scenario: An invalid request is refused without raising
-    Given a lead alert request with no inquiry id
+  Scenario: A refused or failed alert is kept for an operator and raises an alarm
+    Given a lead alert request the Lambda refuses or cannot publish
     When the Lambda handles it
-    Then nothing is put on the event bus
+    Then the invocation fails so the original request lands in the lead alert failure queue
+    And nothing is put on the event bus
+    And an alarm is raised for the failed invocation and for the queued request
+
+  Scenario: A published alert logs its event id and nothing about the person
+    Given a lead alert request for a clean lead
+    When the Lambda publishes the event
+    Then one log line carries the event id
+    And no log line carries the name, company or message

@@ -216,6 +216,10 @@ The CSV (created new, mode 600) holds confirmed subscribers who have not unsubsc
 
 **Deletion requests.** Delete the subscription object for the address (its key is the hash in `NewsletterService.subscriptionHash`) and the prospect's `custom.newsletters` entry; leave the suppression object, which holds no address, so the address is still never mailed.
 
+### Lead alerts
+
+The `prospectus-lead-alerts` Lambda is invoked asynchronously by intake. A request it refuses, or an event it cannot publish, fails the invocation; after two retries the original request goes to the SQS queue `prospectus-lead-alert-failures` (kept 14 days). Two alarms report this: `prospectus-lead-alerts-errors` (any function error in five minutes) and `prospectus-lead-alert-failures-visible` (any message waiting in the queue). Read a queued request with the operator's own credentials (`aws sqs receive-message` on the queue URL), fix the cause, and delete or purge the message; messages are not retried automatically. Function logs carry the event id of each published alert, and for a refusal only the reason class and inquiry kind.
+
 ## Verification
 
 Run from the repository root after building the pinned Kanbus UI (see [README.md](../README.md#development)):

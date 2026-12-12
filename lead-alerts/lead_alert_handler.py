@@ -27,6 +27,10 @@ class LeadAlertRequestInvalid(ValueError):
     pass
 
 
+class LeadAlertRefused(Exception):
+    pass
+
+
 def _required_text(request: Mapping[str, Any], field_name: str) -> str:
     value = request.get(field_name)
     if not isinstance(value, str) or not value.strip():
@@ -108,9 +112,14 @@ def handle_lead_alert(request: Any, publish: EventPublisher) -> Dict[str, Any]:
         detail = build_event_detail(request)
         parse_event(detail)
     except (LeadAlertRequestInvalid, EventInvalid) as refusal:
-        logger.warning("lead alert refused: %s", refusal)
-        return {"status": "refused", "reason": str(refusal)}
+        logger.warning(
+            "lead alert refused: %s inquiryKind=%s",
+            type(refusal).__name__,
+            request.get("inquiryKind") if isinstance(request, Mapping) else None,
+        )
+        raise LeadAlertRefused(type(refusal).__name__) from None
     publish(detail)
+    logger.info("lead alert published eventId=%s", detail["eventId"])
     return {"status": "published", "eventId": detail["eventId"]}
 
 
