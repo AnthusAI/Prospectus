@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-dec99f29-e1ab-4845-8bed-16230f7d1cd0",
+  "title": "Rehearse a restore of a deleted prospect and write the runbook",
+  "description": "The records bucket is versioned and the catalog has point-in-time recovery, in one account and region, and no restore has been tried. Bulk delete in the Leads screen makes one likely. Do, on Ryan's Mac with a labelled test lead: delete it, restore it from S3 versions, confirm the catalog and the app show it again, time it, and write the steps into docs/OPERATIONS.md. Also record whether an offline copy of the site-subject secret should exist, since it cannot be regenerated. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.197155902Z",
+  "updated_at": "2026-12-12T14:48:36.197173539Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

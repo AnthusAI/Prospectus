@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-203154a8-8689-443d-bb3f-97b433a07c2b",
+  "title": "Reconcile the board and the notes agents start from",
+  "description": "17 issues are in progress with no change since early November (for example kanbus-3a1bde and kanbus-592fbb, both shipped), and the six lead stories from 2026-12-11 are open though deployed. Project memory still says Anthus One is a separate app at 1.anth.us; it is built in this repository and hosted at one.anth.us, and anthusai/anthus-one holds one closed pull request. Prospectus-web AGENTS.md names a different model and the wrong AWS account, and its release issue prsw-ca1648 has been blocked since 2026-10-17. Do: close or update each stale issue with kbs; add to AGENTS.md that the pull request that ships a story closes it; fix Prospectus-web AGENTS.md; ask Ryan whether to archive anthusai/anthus-one; replace /mnt/project-files/handoff/handoff-2026-10-19.md. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "chore",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.213284090Z",
+  "updated_at": "2026-12-12T14:48:36.213305532Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

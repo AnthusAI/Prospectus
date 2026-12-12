@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-2b3de72c-7bd7-4426-b9b1-9f825f4ff357",
+  "title": "Leads list: counts, bulk selection and undo are wrong in several cases",
+  "description": "src/admin/LeadsView.tsx and src/lead-review.ts: (1) filter counts and Select all likely spam cover only loaded pages (100 per page); (2) rejecting clears custom.next_follow_up_at and undo does not restore it; (3) every existing prospect, including current customers, defaults to Needs review, so Select all shown then Reject would close real deals; (4) rejected spam shares the Closed status with lost deals. Do: load all pages or count on the server before enabling bulk actions; store the follow-up date in lead_review and restore it on undo; backfill accepted for prospects past the New stage (one-time, Ryan's Mac); exclude rejected leads from pipeline reports. Note for later: only-rejected-can-be-deleted is enforced in the browser only. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "bug",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.180448632Z",
+  "updated_at": "2026-12-12T14:48:36.180469926Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

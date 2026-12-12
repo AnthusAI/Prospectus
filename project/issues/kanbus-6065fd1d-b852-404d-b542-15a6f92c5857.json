@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-6065fd1d-b852-404d-b542-15a6f92c5857",
+  "title": "A new inquiry from a deleted lead's email address cannot be filed",
+  "description": "Delete forever calls only DELETE /issues/<id> (src/client.ts), so the intake identity claim for that email (intake-identities/, server/identity.ts) still points at the deleted prospect. On the next inquiry server/intake.ts process() fetches claim.issueId with no handling for a missing record, so the inquiry stays pending in the inbox, never becomes a lead and sends no alert. Not yet reproduced. Do: write an integration test that files an inquiry, deletes the prospect, then resubmits from the same address; on a missing prospect retire the claim and create a new prospect. Acceptance: the resubmitted inquiry becomes a new prospect and alerts. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "bug",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.025494365Z",
+  "updated_at": "2026-12-12T14:48:36.025516742Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

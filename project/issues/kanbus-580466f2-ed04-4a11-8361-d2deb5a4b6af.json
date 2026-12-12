@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-580466f2-ed04-4a11-8361-d2deb5a4b6af",
+  "title": "Alert on a new demo or contact inquiry from a person already in the CRM",
+  "description": "kanbus-20e5ed deliberately alerts only when a new prospect is created. A known contact (waitlist signup, past inquiry) who asks for a demo produces no alert, and a prospect once rejected never alerts again. These are the warmest leads. Do: alert on every new demo or contact inquiry whose verdict is clean or uncertain, including the PATCH path in server/intake.ts process(), with a title that says the person is already known; for a rejected prospect send the needs-review alert instead of nothing. Keep idempotency on inquiry id. Needs Ryan's yes on the changed rule. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "story",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.077682983Z",
+  "updated_at": "2026-12-12T14:48:36.077702959Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

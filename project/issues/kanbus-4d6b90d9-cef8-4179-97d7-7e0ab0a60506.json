@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-4d6b90d9-cef8-4179-97d7-7e0ab0a60506",
+  "title": "Lead alerts are unproven end to end and fail silently",
+  "description": "server/intake.ts alertOperatorsOfNewLead marks the receipt alerted before delivery, in a per-request temp ledger, so a failed alert is never retried. The prospectus-lead-alerts Lambda is invoked asynchronously with two retries, no on-failure destination and no alarm; a refused event returns normally. The Caducus listener drops lead.new until Papyrus registers the kind (kanbus-ab568d, still open), and EventBridge accepts unmatched events, so every step reports success while no email is sent. Do: run the acceptance test from kanbus-ab568d (a labelled test demo lead on anth.us produces one operator email); add an on-failure destination and a CloudWatch alarm on the Lambda's errors and on refused events; log a metric per published alert. Infra changes need Ryan's approval of the change set. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "bug",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.060527509Z",
+  "updated_at": "2026-12-12T14:48:36.060548946Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

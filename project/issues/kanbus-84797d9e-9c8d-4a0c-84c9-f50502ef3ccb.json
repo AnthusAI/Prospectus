@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-84797d9e-9c8d-4a0c-84c9-f50502ef3ccb",
+  "title": "Turn on secret scanning, push protection and Dependabot alerts on the public repository",
+  "description": "AnthusAI/Prospectus is public and its security_and_analysis settings show secret scanning, push protection and Dependabot security updates all disabled, while many agent sessions commit to it. All three are free for public repositories. Do (repo admin, Ryan): enable them in Settings, Code security. Also consider renaming the reviewedGrantId in accounts/operator-grants.json that includes an operator's first name. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "chore",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.111682767Z",
+  "updated_at": "2026-12-12T14:48:36.111701472Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

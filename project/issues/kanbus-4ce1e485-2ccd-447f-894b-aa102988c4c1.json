@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-4ce1e485-2ccd-447f-894b-aa102988c4c1",
+  "title": "Acceptance-test delete forever and bulk spam cleanup against the real backend",
+  "description": "PR 165 and 166 shipped delete forever and Select all likely spam to production on 2026-12-11 with unit tests against fakes only. From Ryan's Mac, with labelled test leads only: reject and undo one lead, bulk reject several, delete one forever, and record what the deployed Kanbus API does on DELETE (hard delete or tombstone, catalog row, S3 versions). Record the result here. Related: kanbus-810e44, kanbus-a61a31, kanbus-f770ad. Do this before Ryan's one-time junk cleanup. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.043171755Z",
+  "updated_at": "2026-12-12T14:48:36.043191936Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

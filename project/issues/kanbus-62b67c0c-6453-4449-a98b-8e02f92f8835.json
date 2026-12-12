@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-62b67c0c-6453-4449-a98b-8e02f92f8835",
+  "title": "Deletion-request script and retention rule for every copy of a contact",
+  "description": "The privacy notice contact-v1 promises deletion on request and docs/SECURITY.md says a request removes the prospect and inbox items, but no script does it, and Delete forever removes only the prospect. Copies that remain: intake inbox item, identity claim, receipt claim, noncurrent S3 versions (the bucket is versioned with no noncurrent-version expiry), catalog point-in-time history, newsletter records. Do: one operator script that, given an address, lists then removes every copy, with a dry run; decide and document a noncurrent-version retention period (lifecycle rule needs Ryan's approval); rename or reword Delete forever if it cannot meet the promise. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.163616524Z",
+  "updated_at": "2026-12-12T14:48:36.163638054Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

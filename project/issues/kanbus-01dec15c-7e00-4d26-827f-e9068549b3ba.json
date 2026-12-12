@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-01dec15c-7e00-4d26-827f-e9068549b3ba",
+  "title": "Alarm on intake failures and stuck inbox items before adding more public forms",
+  "description": "The only CloudWatch alarm in the stack is on usage dead-letter queues. Intake answers 202 even when filing fails, so a broken intake looks like a quiet week. Do, through Caducus (raises kanbus-d12b8b from phase 2): alarms on prospectus-intake-evaluation and prospectus-api errors and throttles, on API 5xx rate, on a failed Amplify release job, and a daily check that counts inbox items still pending after one hour. Add a weekly operator digest: new leads, pending items, likely-spam count, leads with no follow-up. New alarms and roles need Ryan's approval. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "story",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.129000313Z",
+  "updated_at": "2026-12-12T14:48:36.129018848Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

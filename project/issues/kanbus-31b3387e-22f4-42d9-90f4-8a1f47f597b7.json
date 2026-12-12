@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-31b3387e-22f4-42d9-90f4-8a1f47f597b7",
+  "title": "Protect main and develop, and gate production deploys on Ryan's approval",
+  "description": "GitHub reports no branch protection and no rulesets on AnthusAI/Prospectus; a merge to main deploys production and the rule 'merge to main only with direction' is unenforced. PR 165 (806 lines, delete forever) merged 14 minutes after opening and reached production 23 minutes later with no review. Do (repo admin, Ryan): a ruleset on main and develop requiring a pull request and the CI 'application' check, blocking force pushes and deletion; a GitHub environment 'production' with Ryan as required reviewer; then a small PR adding 'environment: production' to the deploy job in .github/workflows/ci.yml (check that the reusable Papyrus workflow accepts it). Acceptance: a push to main without approval does not start an Amplify job. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "chore",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.094596490Z",
+  "updated_at": "2026-12-12T14:48:36.094616431Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

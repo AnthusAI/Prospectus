@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "title": "Act on the 2026-12-12 adversarial review",
+  "description": "Fixes from the adversarial review of Prospectus work and plans (Ryan asked for it on 2026-12-12). Children are ordered by priority. Findings come from reading code, boards and GitHub settings; nothing was checked against AWS or the live sites. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "epic",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.003478237Z",
+  "updated_at": "2026-12-12T14:48:36.003508240Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

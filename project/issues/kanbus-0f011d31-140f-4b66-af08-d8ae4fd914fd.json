@@ -1,0 +1,20 @@
+{
+  "id": "kanbus-0f011d31-140f-4b66-af08-d8ae4fd914fd",
+  "title": "Give acceptance tests somewhere safe to run: a test workspace and a post-deploy smoke check",
+  "description": "Production is the only environment; npm run dev:cloud edits production data, and new backend code first meets real S3, IAM and the Kanbus API in production. Do: design a test data namespace in the same account (separate workspace prefix and Cognito group) that dev:cloud and acceptance tests use by default; add a post-deploy smoke check (sign in, list prospects, submit a labelled test inquiry, confirm it files) and a written rollback step in docs/OPERATIONS.md. Design first; new persistent resources need Ryan's approval. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "type": "story",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T14:48:36.146589096Z",
+  "updated_at": "2026-12-12T14:48:36.146612056Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
