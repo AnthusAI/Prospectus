@@ -1,0 +1,26 @@
+{
+  "id": "kanbus-2167a1cf-81ab-4f68-9fe9-18a5cf06daef",
+  "title": "Decision: Prospectus-web hosting question",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-405486. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:41.058254222Z",
+  "updated_at": "2026-12-12T15:26:41.073907891Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}
