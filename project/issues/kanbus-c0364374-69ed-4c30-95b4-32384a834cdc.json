@@ -31,10 +31,6 @@
       "type": "blocked-by"
     },
     {
-      "target": "kanbus-31b3387e-22f4-42d9-90f4-8a1f47f597b7",
-      "type": "blocked-by"
-    },
-    {
       "target": "kanbus-0f011d31-140f-4b66-af08-d8ae4fd914fd",
       "type": "blocked-by"
     },
@@ -61,7 +57,7 @@
   ],
   "comments": [],
   "created_at": "2026-12-12T15:26:40.609576638Z",
-  "updated_at": "2026-12-12T15:26:41.454312366Z",
+  "updated_at": "2026-12-12T15:56:44.245037Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
