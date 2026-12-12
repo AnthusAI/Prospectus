@@ -3,7 +3,7 @@
   "title": "Find a person's accounts through a membership index",
   "description": "As a site that checks accounts on every sign-in, I want account lookups to scale beyond 256 accounts in total.\n\nFeature: Find a person's accounts through a membership index\n  Scenario: Many accounts in the system\n    Given more than 256 canonical account documents\n    When a person's accounts or directory are listed\n    Then only that person's candidate accounts are read and each is rechecked against its canonical document\n\n  Scenario: Rebuild from canonical files\n    Given the index is missing or stale\n    When it is rebuilt from canonical account documents\n    Then listings match a full scan and the index never grants access by itself\n\nToday list and directory read every account document per call and fail above 256 accounts. Canonical files stay the authority; the index is supplemental.",
   "type": "story",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 1,
   "assignee": null,
   "creator": null,
@@ -29,11 +29,18 @@
         "model": "claude-sonnet-5-5",
         "name": "status-handoff-2026-10-19"
       }
+    },
+    {
+      "id": "9d9bf6ff-970e-46d2-ae6a-272eacf22f6a",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: accounts/deployment.json has membershipLookup \"indexed\"; shipped in PR 18 and PR 70.",
+      "created_at": "2026-12-12T15:51:43.915735797Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-17T07:14:48.937793284Z",
-  "updated_at": "2026-10-19T16:45:21.754762276Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:43.941013585Z",
+  "closed_at": "2026-12-12T15:51:43.940961260Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}

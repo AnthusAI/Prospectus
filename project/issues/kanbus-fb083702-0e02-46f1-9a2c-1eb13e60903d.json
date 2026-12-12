@@ -22,10 +22,17 @@
         "model": "claude-opus-5-5",
         "name": "Prospectus implementation"
       }
+    },
+    {
+      "id": "382e145a-1306-478d-9bda-a4ceae48211a",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: not closed because children d5fa0e, ee0248 and f452f9 are still open on the board. PR 157 and PR 158 shipped the prospectus command (ee0248), so those children need their own closing pass; 656373 and 615a4a are closed.",
+      "created_at": "2026-12-12T15:51:44.516233045Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-30T19:01:13.384310Z",
-  "updated_at": "2026-10-30T19:07:18.672761Z",
+  "updated_at": "2026-12-12T15:51:44.516255268Z",
   "closed_at": null,
   "agent": {
     "platform": "claude_code",

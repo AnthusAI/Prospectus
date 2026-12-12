@@ -3,7 +3,7 @@
   "title": "Add a Python Caducus Lambda and an intake notifier port",
   "description": "Two parts. (1) A Python Lambda in Prospectus (package caducus.notify, mirroring Papyrus's handler/catalog layout) with a lead_new kind rendering name, org, message excerpt, spam verdict and a lead link. (2) A notifier interface in server/intake.ts options (like spamScorer) that invokes the Lambda asynchronously with a small event. Failures never block or fail filing. Feature files first; fake Caducus in tests.",
   "type": "task",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
@@ -12,10 +12,18 @@
     "notifications"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "4293292e-c795-408c-9472-9783688fb500",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: shipped in PR 161 and PR 162 on 2026-12-11.",
+      "created_at": "2026-12-12T15:51:44.384312778Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-11T12:02:08.238953Z",
-  "updated_at": "2026-12-11T12:17:18.141861Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.400109924Z",
+  "closed_at": "2026-12-12T15:51:44.400079935Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}

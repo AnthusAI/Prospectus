@@ -3,17 +3,25 @@
   "title": "Quota caller principal for Babulus and the rate table writer script",
   "description": "",
   "type": "task",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
   "parent": "kanbus-05fc671e-3930-4708-92ad-623137d0da2f",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "0e2ebba3-7032-44c1-a5a4-423e6ac00dfb",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: the Babulus quota caller principal and rate table writer script merged in PR 131 and were promoted in PR 132.",
+      "created_at": "2026-12-12T15:51:44.133607762Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-11-05T19:07:25.115963Z",
-  "updated_at": "2026-11-05T19:07:29.053367Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.154189609Z",
+  "closed_at": "2026-12-12T15:51:44.154139690Z",
   "agent": {
     "platform": "claude_code",
     "model": "Claude Sonnet 5.5",

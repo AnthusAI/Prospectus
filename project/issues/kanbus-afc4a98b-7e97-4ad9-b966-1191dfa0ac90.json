@@ -3,7 +3,7 @@
   "title": "Pin the Caducus package and pick the sender setup for Prospectus",
   "description": "Caducus API is known (package caducus.notify, kinds, operator class, SES from notify.anth.us). Decide with Papyrus's setup as the model: whether Prospectus reuses the account's operator directory and SES identity/config set, the kind name (e.g. lead_new), and the version pin. Write the findings in the epic.",
   "type": "task",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
@@ -12,10 +12,18 @@
     "notifications"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "deb82957-5573-4bcd-ae61-724972668c63",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: shipped in PR 161 and PR 162 on 2026-12-11.",
+      "created_at": "2026-12-12T15:51:44.447832355Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-11T12:02:07.875443Z",
-  "updated_at": "2026-12-11T12:17:17.696938Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.462946940Z",
+  "closed_at": "2026-12-12T15:51:44.462920048Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}
