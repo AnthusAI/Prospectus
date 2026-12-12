@@ -1,0 +1,5 @@
+{
+  "enabled": false,
+  "approval": null,
+  "subscriberParameterName": "/prospectus/operations/alarm-email"
+}

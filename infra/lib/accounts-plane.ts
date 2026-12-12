@@ -75,6 +75,7 @@ export class AccountsPlane extends Construct {
   /** The Anthus One customer BFF, when the portal is activated. */
   readonly portalBff?: lambda.Function;
   readonly endpoint: string;
+  readonly usageDeadLetterAlarms: cloudwatch.Alarm[] = [];
   constructor(
     scope: Construct,
     id: string,
@@ -457,7 +458,7 @@ export class AccountsPlane extends Construct {
               },
             }),
           );
-        new cloudwatch.Alarm(this, `UsageDeadLetterAlarm${id}`, {
+        const deadLetterAlarm = new cloudwatch.Alarm(this, `UsageDeadLetterAlarm${id}`, {
           alarmName: `prospectus-usage-${entry.product}-dead-letters`,
           metric: deadLetters.metricApproximateNumberOfMessagesVisible({
             period: cdk.Duration.minutes(5),
@@ -468,6 +469,7 @@ export class AccountsPlane extends Construct {
           comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
           treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
         });
+        this.usageDeadLetterAlarms.push(deadLetterAlarm);
         queueUrls[entry.product] = queue.queueUrl;
         queueArns.push(queue.queueArn);
       }

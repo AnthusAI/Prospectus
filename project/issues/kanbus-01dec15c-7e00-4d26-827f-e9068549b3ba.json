@@ -3,7 +3,7 @@
   "title": "Operations follow-up: notifications",
   "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-4b9721. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: one Sonnet 5.5 worker.\nStage and order: see the labels and the blocked-by links on this issue.\n\nWorker: Sonnet 5.5. Branch from origin/develop, pull request to develop, unless the private issue says otherwise. Describe the change by what it adds.",
   "type": "story",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "assignee": null,
   "creator": null,
@@ -14,10 +14,18 @@
     "owner-worker"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "f308ca8c-0f4c-443c-8b7d-0a80567c49bf",
+      "author": "unknown",
+      "text": "Adds the optional operations alarm topic, email subscription, alarms and intake log metric filters behind the infra/operational-alarms.json flag, which ships disabled. Documented in docs/OPERATIONS.md (Alarms).",
+      "created_at": "2026-12-12T15:56:38.184733965Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T15:26:40.456037892Z",
-  "updated_at": "2026-12-12T15:26:40.470498907Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:56:38.200990267Z",
+  "closed_at": "2026-12-12T15:56:38.200944790Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {
