@@ -3,7 +3,7 @@
   "title": "Serve the cli-login approval pages on prospectus.anth.us",
   "description": "Serve `/cli/discovery`, `/cli/approve` and `/cli/callback` on prospectus.anth.us using `cli_login.broker.pages.ApprovalPages`. Do not hand-write these pages; they carry the CSRF cookie, the code-matches confirmation and the state check.\n\nDiscovery returns:\n- issuer, client_id, oauth_domain and token_endpoint;\n- api_endpoint;\n- remote_login_endpoint (the broker URL);\n- remote_callback_uri;\n- enrollment_endpoint.\n\nThe pages invoke the broker's private operations by direct IAM invoke. Grant lambda:InvokeFunction on the broker function to the pages' role only.\n\nProbable shape: a Python Lambda behind an HTTP API route `/cli/{proxy+}`, packaged with a pinned cli-login. Confirm with Ryan before building it.\n\nSpecs use fake broker invokers; follow `cli_login_routes_test.py` in Decision-Flywheel. No network in specs.\n\nDone when: the approve page shows the code and Approve/Deny, and approving runs the Google sign-in. Done also requires that the callback completes the transaction in the broker.",
   "type": "story",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
@@ -45,11 +45,18 @@
       "text": "Step 1 live 2026-10-30: PR #94 merged (ec6dbed), Amplify job 91 SUCCEED. App rules are now [/cli/<*> -> https://m72iza6r73.execute-api.us-east-1.amazonaws.com/cli/<*> (200), SPA rule], so the helper kept the SPA rule. Through prospectus.anth.us, GET /cli/discovery, GET /cli/approve?…, GET /cli/callback?… and POST /cli/approve all return the pages' 503 remote_sign_in_unavailable (JSON, no-store); 8 pages invocations match the 8 probes. The SPA still serves /pipeline. Live pages role has only logs actions. Not yet proven: query-string and Set-Cookie passthrough (need the configured pages, step 3).",
       "created_at": "2026-10-30T22:02:33.128780Z",
       "comment_type": "default"
+    },
+    {
+      "id": "cd9437a9-4b3a-4a57-b25d-5a8c543ad78e",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: the approval pages shipped in PR 93 and PR 94; infra/cli-sign-in.json is enabled with the broker outputs wired in PR 105.",
+      "created_at": "2026-12-12T15:51:44.039627469Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-30T19:01:13.433658Z",
-  "updated_at": "2026-10-30T22:02:33.129020Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.064409617Z",
+  "closed_at": "2026-12-12T15:51:44.064359929Z",
   "agent": {
     "platform": "claude_code",
     "model": "claude-opus-5-5",

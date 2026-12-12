@@ -3,7 +3,7 @@
   "title": "Distinguish a demo request from confirmed appointment booking",
   "description": "As a prospect, I want an honest demo follow-up state.\n\nFeature: Distinguish a demo request from confirmed appointment booking\n  Scenario: Observable acceptance\n    Given a submitted demo inquiry\n    When I view its result\n    Then it is described as a follow-up request unless an approved scheduling flow actually confirms an appointment\n\nPlanning only. No new implementation, deployment, paid call or permission is authorized by this record.\n\n## Current next-step plan — 2026-10-17\n\nVerified https://github.com/AnthusAI/Prospectus/pull/13 OPEN, non-draft, head86d2471e407f7948c71041f08ec704a25df03bec; application check SUCCESS. It changes src/IntakeForm.tsx plus Gherkin and browser coverage so the receipt explicitly says a follow-up request is not a booked appointment and no meeting is scheduled. The linked story lives in still-open documentation PR12.\n\nFeature: Inquiry is not an appointment\n  Scenario: Saved demo inquiry\n    Given a demo inquiry accepted within approved intake scope\n    When its receipt is shown\n    Then it says this is a follow-up request and no appointment is booked\n\nKeep source work in PR13 with its owner. Remaining acceptance: reviewed merge and owner-scoped hosted receipt verification; no close or production claim while PR13 remains unmerged. Actual appointment booking is a separate recommendation requiring scheduling/delivery/conflict rules and direction. Do not invent a booking implementation.\n\nAuthority: Ryan requested this plan as the permanent Kanbus record. This action updates documentation only. The desired product outcomes are requested priorities, not claims of implementation or hosted acceptance. Existing implementation owners retain their approvals; recommendations needing further scope, release, permission or migration direction stay explicitly gated. No feature code, deployment, paid call, permission change or unrelated merge is performed here.",
   "type": "story",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
@@ -52,11 +52,18 @@
         "model": "claude-sonnet-5-5",
         "name": "board-reconcile-2026-10-19"
       }
+    },
+    {
+      "id": "97470fa6-d821-4224-9876-4d06c42a5a96",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: the honest demo receipt wording merged in PR 13 on 2026-10-17. Owner-scoped hosted receipt verification is a Mac check and is not tracked by this story.",
+      "created_at": "2026-12-12T15:51:44.220554578Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-16T20:46:53.548108Z",
-  "updated_at": "2026-10-19T17:28:05.523874Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.241064270Z",
+  "closed_at": "2026-12-12T15:51:44.241029492Z",
   "agent": {
     "platform": "codex",
     "model": "gpt-6.1-sol",

@@ -3,17 +3,25 @@
   "title": "Delete forever for archived leads (single and bulk)",
   "description": "Add DELETE to KanbusClient and backend (gateway already allows it). Only rejected leads deletable; confirmation shows count. Verify S3 canonical file and catalog entry both go.",
   "type": "story",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
   "parent": "kanbus-01d39cbe-8f65-4de0-9163-0420c9f1f836",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "aa749a7b-4cbb-4fa1-ba38-1986c2b1f41f",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: shipped in PR 165 on 2026-12-11 and promoted to main in PR 166.",
+      "created_at": "2026-12-12T15:51:44.352658208Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-11T12:04:52.138292347Z",
-  "updated_at": "2026-12-11T12:05:00.249085691Z",
-  "closed_at": null,
+  "updated_at": "2026-12-12T15:51:44.368307902Z",
+  "closed_at": "2026-12-12T15:51:44.368271408Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}

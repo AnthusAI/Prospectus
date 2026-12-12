@@ -16,6 +16,7 @@ Git Flow, as in the other Anthus projects. `develop` is the default and integrat
 
 - Branch from `origin/develop` (`feature/kanbus-xxxxxx-slug`, `fix/...`, `chore/...`, `docs/...`, `board/...`) and open the pull request to `develop`. CI runs on every pull request and on every push to `develop`.
 - Never commit to `develop` or `main` directly. Work lands on `develop` by pull request, merged with a merge commit once CI is green. Kanbus board changes go to `develop` the same way.
+- The pull request that ships a story also closes it on the board with kbs, in the same branch.
 - Promotion is a pull request from `develop` to `main` with a merge commit. Merging it deploys production (docs/OPERATIONS.md, "Deployment"). Promote or merge to `main` only with direction, and coordinate the promotion with any Papyrus release it depends on.
 
 

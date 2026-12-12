@@ -71,10 +71,17 @@
         "model": "claude-sonnet-5-5",
         "name": "status-handoff-2026-10-19"
       }
+    },
+    {
+      "id": "d93c7f33-36da-4a6e-ad0e-092d5a004e27",
+      "author": "unknown",
+      "text": "Reconciled 2026-12: no recorded acceptance run exists. This is the first loop named in the priority decision issue, so it stays in progress.",
+      "created_at": "2026-12-12T15:51:44.531684185Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-10-16T20:46:53.921241Z",
-  "updated_at": "2026-10-19T16:45:21.791994939Z",
+  "updated_at": "2026-12-12T15:51:44.531713490Z",
   "closed_at": null,
   "agent": {
     "platform": "codex",
