@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "6b33d8a5-5f83-4d1d-8c93-0187dc66b54a",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Ryan on his Mac, Mac session A, about 30 minutes, before any code change and before kanbus-f770ad (junk cleanup). A cloud thread prepares the checklist and reads results through Remote Control; nothing is deployed.\n\nSteps (labelled test leads only: name starting TEST, an address Ryan controls)\n1. Submit three test inquiries through the anth.us form (one demo, two contact). Note whether an alert email arrives for each (feeds kanbus-4d6b90).\n2. In prospectus.anth.us, Leads: confirm they appear under Needs review. Reject one, then Undo rejection: confirm status and follow-up date before and after (feeds kanbus-2b3de7).\n3. Select the three, Reject selected, open the Rejected filter, Delete forever on one. Confirm the count in the dialog and that the row is gone after reload.\n4. From the terminal, read only: find the deleted issue's object key with aws s3api list-object-versions on prospectus-records-712236451410 filtered by the issue id; record whether there is a delete marker or a tombstone body, and whether older versions remain. Query the prospectus-catalog table for the same path and record whether the row is gone.\n5. Check the intake identity claim for that address still exists (key is intake-identities/<sha256 of workspace + newline + email>.json under the workspace control prefix).\n6. Submit again from the deleted lead's address. Record whether a prospect appears (expected today: it does not, see kanbus-6065fd). If it does not, leave it; the fix for 6065fd plus scripts/refile-intake-inbox.ts will file it later.\n7. Write the observations as a comment here.\n\nOutput decides: the wording of Delete forever (kanbus-62b67c), the not-found handling in kanbus-6065fd, and whether the junk cleanup may proceed. Rule until then: bulk reject is fine (undoable), bulk delete forever waits.\n",
+      "created_at": "2026-12-12T14:54:22.326999724Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.043171755Z",
-  "updated_at": "2026-12-12T14:48:36.043191936Z",
+  "updated_at": "2026-12-12T14:54:22.327017505Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

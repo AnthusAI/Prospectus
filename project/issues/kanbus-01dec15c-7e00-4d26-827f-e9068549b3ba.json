@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "f80a98bc-360c-4757-865d-f5f2e35f21c9",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Wave 1, one Sonnet worker, branch feature/kanbus-01dec1-operational-alarms. New persistent resources, so Ryan approves the synthesized change before promotion.\n\nDesign choice: the watchdog must not depend on what it watches. Lead alerts go through Caducus; alarms about intake and Caducus delivery go to a plain SNS topic with an email subscription to Ryan. Routing the same alarms into Caducus as well (kanbus-d12b8b) is a later step that needs the Papyrus alarm-catalog pattern from the Papyrus owner agent (ask through kanbus-2755969c).\n\nStep 1, infra (new file infra/lib/operational-alarms.ts, wired in infra/lib/prospectus-backend.ts, test infra/test/operational-alarms.test.ts)\n- SNS topic prospectus-operations; subscription address comes from a new checked-in flag file infra/operational-alarms.json {enabled, approval} plus an SSM parameter name for the address, so no email address enters the public repo.\n- Alarms: Lambda Errors and Throttles on prospectus-intake-evaluation and prospectus-api; HTTP API 5xx on the CRM API and the intake API; intake Lambda Duration p99 above 45 seconds (timeout is 60); the usage dead-letter alarms and the lead-alert alarms from kanbus-4d6b90 get this topic as their action. treatMissingData notBreaching.\n- Follow the existing flag pattern (activation table in docs/OPERATIONS.md) and tag resources as the stack does.\n\nStep 2, stuck inbox check (same worker, second PR)\n- Intake already reports structured events (this.report, this.diagnose in server/intake.ts: ledger_unavailable, inbox_unavailable, lead_alert_failed, deferred filing reason codes). Add CloudWatch Logs metric filters on the intake log group for those event names and alarm on any occurrence. This needs no new Lambda and no ListBucket right.\n- Weekly digest: defer. It needs a scheduled reader with list access to the inbox prefix, which is a new role; write it as a design note in this issue for Ryan first.\n\nStep 3, deploy failure: add a final 'notify-failure' job in .github/workflows/ci.yml that runs if: failure() on main. GitHub already emails the actor on a failed run, so confirm Ryan receives those before adding anything.\n\nReal backend test (Mac session B): confirm the SNS subscription email; aws cloudwatch set-alarm-state on one alarm to ALARM and confirm the email arrives; submit a test inquiry and confirm no alarm.\n\nFiles: infra/lib/operational-alarms.ts, infra/lib/prospectus-backend.ts, infra/lib/evaluation-intake.ts (metric filters), infra/operational-alarms.json, infra/test/*, amplify/backend.ts if it passes flags, docs/OPERATIONS.md, docs/SECURITY.md.\nOrder: parallel in wave 1. Touches infra/lib/evaluation-intake.ts lightly; kanbus-4d6b90 Part B touches infra/lib/lead-alerts.ts only, so they do not collide.\n",
+      "created_at": "2026-12-12T14:54:22.208698937Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.129000313Z",
-  "updated_at": "2026-12-12T14:48:36.129018848Z",
+  "updated_at": "2026-12-12T14:54:22.208817558Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

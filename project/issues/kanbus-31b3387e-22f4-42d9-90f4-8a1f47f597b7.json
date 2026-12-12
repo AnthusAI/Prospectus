@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "8e0aafb9-8a20-4b78-84cd-5d55093b2443",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Two steps for Ryan in GitHub settings (about 10 minutes), then one small PR by a Sonnet worker.\n\nRyan, AnthusAI/Prospectus settings\n1. Rules, Rulesets, new branch ruleset targeting main and develop: require a pull request before merging (0 approvals, since Ryan is the only human), require status check 'application', block force pushes, restrict deletions. Leave bypass empty.\n2. Environments, new environment 'production': required reviewers = endymion, and tick 'Prevent self-review' OFF (Ryan must be able to approve runs triggered by his own merge). Deployment branches: main only.\nNote: with 0 required approvals an agent holding Ryan's token can still merge to main, so step 2 is the real gate. The approval happens in the GitHub Actions run page or the mobile app, which agents cannot press.\n\nWorker PR (wave 1, branch chore/kanbus-31b338-production-gate, file .github/workflows/ci.yml only)\n- A job that calls a reusable workflow cannot carry 'environment', so add a job 'approve-production' (runs-on ubuntu-latest, environment: production, needs: application, same 'if' as deploy, one echo step) and make deploy need it.\n- The deploy job itself still assumes the role, so its OIDC subject stays repo:AnthusAI/Prospectus:ref:refs/heads/main and infra/github-deploy/prospectus-github-deploy-role.template.yaml needs no change. State this in the PR and keep the trust policy untouched.\n- Update docs/OPERATIONS.md 'Delivery' and AGENTS.md 'Git workflow': promotion waits for Ryan's approval of the production environment.\n\nTest: merge the worker PR to develop, promote; the run must pause at approve-production, and no Amplify job starts until Ryan approves. Then try a direct push to develop from a scratch branch and confirm the ruleset refuses it.\n\nOrder: Ryan's two settings first (the environment must exist before the PR merges, otherwise GitHub auto-creates it with no reviewers). Independent of all other issues; do it before the wave 1 promotion so that promotion is the first one gated.\n",
+      "created_at": "2026-12-12T14:54:22.312163242Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.094596490Z",
-  "updated_at": "2026-12-12T14:48:36.094616431Z",
+  "updated_at": "2026-12-12T14:54:22.312179672Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

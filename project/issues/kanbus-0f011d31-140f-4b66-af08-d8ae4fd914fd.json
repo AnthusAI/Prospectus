@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "06c6901d-33bb-4736-bd77-eb2af6663e77",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Two stages; only stage 1 runs now.\n\nStage 1, wave 1, one Sonnet worker, branch feature/kanbus-0f011d-smoke-check (no new AWS resources)\n- scripts/smoke-production.ts, run by Ryan on his Mac after each promotion, in the style of scripts/refile-intake-inbox.ts (operator credentials, invokes prospectus-api through server/canonical-invoke.ts): list prospects with limit 1, read one, and confirm the intake Lambda's configuration matches lead-alerts-deployment.json and evaluation-deployment.json. Read only by default. With --submit it posts one labelled synthetic inquiry to the EvaluationIntakeUrl output and confirms a prospect is created, then prints its id for manual rejection.\n- docs/OPERATIONS.md: a 'After every promotion' checklist and a 'Rollback' section: revert the promotion merge on main with a new PR (never force push), approve the production environment, confirm the Amplify job; state that data written by the bad release is not rolled back.\n- Unit test the script's argument and output handling with a fake invoke (test/smoke-production.test.ts).\n\nStage 2, design only, same worker or a reviewer thread: docs/accounts or docs/OPERATIONS section proposing a test workspace. Cover: a second PROJECT_NAMESPACE value for a test workspace in the same bucket and catalog (infra/lib/scope.ts), which Lambdas would need a second deployment or a per-request namespace, a Cognito group for it, how dev:cloud would default to it (scripts/dev-cloud.ts), and the cost. Ryan decides whether to build it; until then acceptance tests use labelled test records in production as in kanbus-4ce1e4.\n\nOrder: parallel in wave 1; no file overlap with other issues except docs/OPERATIONS.md (small section, rebase if needed).\n",
+      "created_at": "2026-12-12T14:54:22.250874176Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.146589096Z",
-  "updated_at": "2026-12-12T14:48:36.146612056Z",
+  "updated_at": "2026-12-12T14:54:22.250890058Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "ca658cab-1711-48e5-9073-22ee86e4f616",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Wave 1, one Sonnet worker for the Prospectus board, a second small PR in Prospectus-web. Board and docs only.\n\nProspectus (branch board/kanbus-203154-reconcile, kbs commands only, never JSON edits)\n1. For each of the 17 in_progress issues, find the merged PR or the activation flag that proves the state, add a one-line comment with the evidence, and close it or set it back to open. Known: kanbus-3a1bde (membershipLookup is 'indexed' in accounts/deployment.json), kanbus-592fbb (operator entitlement route and UI shipped), kanbus-2e713c (spamLabelling 'label'), kanbus-3a8050 (newsletter forms enabled), kanbus-615a4a and kanbus-fb0837 (cli-sign-in enabled). Anything whose live state needs AWS to confirm gets a comment 'needs Mac check' and stays open.\n2. Close the shipped Dec 11 stories with PR references: kanbus-379d3b, 76c4c3, a61a31, 810e44 (PR 165), kanbus-a0a03a, 20e5ed (PR 161, 162). Leave kanbus-036dab and ab568d open until kanbus-4d6b90 Part A passes.\n3. AGENTS.md, 'Git workflow': add 'The pull request that ships a story closes it with kbs in the same branch.'\n4. Do not touch priorities or the order; that is kanbus-0900f1.\n\nProspectus-web (branch chore/agents-notes, base main; it is private and has no CI, so keep the change to AGENTS.md and the board)\n- AGENTS.md: remove the model line that names a non-project model, replace the infrastructure account sentence with the current facts after Ryan confirms which account hosts pr.ospect.us, and file one prsw issue for 'no CI on this repository'.\n\nCoordinator, not a worker: project memory line for Anthus One (done 2026-12-12), replace /mnt/project-files/handoff/handoff-2026-10-19.md with a current handoff, and ask Ryan whether to archive anthusai/anthus-one.\nNeeds Ryan: which AWS account serves pr.ospect.us, and whether prsw-ca1648 (releases from main) is still blocked; one Mac check of the pipeline's last execution answers both.\n",
+      "created_at": "2026-12-12T14:54:22.266759268Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.213284090Z",
-  "updated_at": "2026-12-12T14:48:36.213305532Z",
+  "updated_at": "2026-12-12T14:54:22.266775130Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

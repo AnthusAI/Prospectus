@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "bf023309-ca4c-4573-b5fe-3204dc62abec",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Wave 1, one Sonnet worker, branch fix/kanbus-6065fd-deleted-lead-refile. No AWS or IAM change.\n\nApproach\n1. Reproduce first. Extend test/integration/intake.integration.ts (it already starts the real local Kanbus API binary): submit an inquiry, DELETE the created prospect through the API with its revision, submit a second inquiry from the same address with a new submission id. Expect today: the second stays pending. Record what the pinned API returns for GET on a deleted id (status and error code); canonicalRequest in server/canonical-invoke.ts turns it into IntakeError(status, ..., body.error).\n2. Fix in server/intake.ts process(): when the GET of claim.issueId fails with the not-found result from step 1, call a new IdentityClaims.retireIssue(email, issueId) in server/identity.ts, then continue the attempt loop so getOrCreate proposes a create.\n3. retireIssue rewrites the claim with putControl and the object's revision as the condition, replacing issueId with a fresh create proposal. Do not delete the object: the control store has only get and put, and the intake role has only s3:GetObject and s3:PutObject. Tolerate ControlConflict by re-reading (another worker may have retired it already).\n4. Keep the rule that search hits only nominate: the new prospect is created only after the claim is rewritten, so two concurrent resubmissions still produce one prospect.\n5. Add the scenario to features/inquiry-intake.feature before the code, and a unit case in test/intake.test.ts with a fake request that returns the not-found error.\n\nFiles: server/intake.ts, server/identity.ts, test/integration/intake.integration.ts, test/intake.test.ts, features/inquiry-intake.feature, docs/ARCHITECTURE.md (one sentence on retired claims).\n\nReal backend test: after promotion, in Mac session B: submit a labelled test inquiry on anth.us from an address you control, reject it, delete it forever, submit again from the same address. Pass: a new prospect appears and one alert email arrives.\n\nOrder: first in wave 1. Blocks kanbus-580466 (same function in server/intake.ts). Independent of every other issue.\n",
+      "created_at": "2026-12-12T14:54:22.372086618Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.025494365Z",
-  "updated_at": "2026-12-12T14:48:36.025516742Z",
+  "updated_at": "2026-12-12T14:54:22.372103562Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

@@ -10,9 +10,17 @@
   "parent": null,
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "5638957b-0ebb-4fde-b3ae-a05217bed5c4",
+      "author": "unknown",
+      "text": "EXECUTION PLAN (2026-12-12). Details are in a PLAN comment on each child.\n\nRyan, now, no code (15 minutes): kanbus-84797d (four security settings); kanbus-31b338 steps 1 and 2 (ruleset, production environment); answer two decisions: alert on known contacts (kanbus-580466) and the priority order (kanbus-0900f1).\n\nMac session A, before any fix ships (45 minutes, Remote Control): kanbus-4ce1e4 acceptance run and kanbus-4d6b90 Part A. Until it is done: no bulk Delete forever.\n\nWave 1, Sonnet workers in parallel, one issue each, PRs to develop, no shared files: kanbus-6065fd (server/intake.ts, server/identity.ts); kanbus-2b3de7 (src/lead-review.ts, src/admin/LeadsView.tsx); kanbus-4d6b90 Part B (infra/lib/lead-alerts.ts, lead-alerts/); kanbus-01dec1 (infra/lib/operational-alarms.ts); kanbus-31b338 worker PR (.github/workflows/ci.yml); kanbus-0f011d stage 1 (scripts/smoke-production.ts, docs); kanbus-203154 (project/ only).\nShared-file watch: docs/OPERATIONS.md is edited by 31b338, 01dec1 and 0f011d; merge them one at a time. features/lead-alerts.feature is edited by 4d6b90 Part B and later 580466.\n\nWave 2, after 6065fd merges and session A reports: kanbus-580466 (with 4d6b90 Part C); kanbus-62b67c.\n\nPromotion 1 (gated by the new production approval): wave 1. Ryan reviews the synthesized infra changes for 4d6b90 Part B and 01dec1 first.\nMac session B, after promotion 1 (60 minutes): run scripts/smoke-production.ts; confirm the SNS subscription and force one alarm; delete then resubmit test (6065fd); reject and undo test (2b3de7); failure-queue test (4d6b90); restore drill (dec99f).\nPromotion 2: wave 2, then a short Mac check of known-contact alerts and the deletion script dry run.\n\nEach worker: Sonnet 5.5, feature file before code, npm run lint, typecheck, npm test and the relevant integration suite before the PR, closes its issue with kbs in the same branch.\n",
+      "created_at": "2026-12-12T14:54:22.282631791Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.003478237Z",
-  "updated_at": "2026-12-12T14:48:36.003508240Z",
+  "updated_at": "2026-12-12T14:54:22.282658176Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

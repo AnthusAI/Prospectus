@@ -10,9 +10,17 @@
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "9f75dd93-2bca-42a5-9198-a98608ec69dc",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Ryan only, about two minutes, no code. AnthusAI/Prospectus, Settings, Code security: enable Secret scanning, Push protection, Dependabot alerts and Dependabot security updates. Then open the Security tab and read any alerts from the first scan of history; a real hit means rotating that credential, not just deleting the line. Tell the coordinator the result so it can be recorded here.\n\nFollow-up for a worker only if wanted: rename reviewedGrantId 'accounts-admin-read-david-approved-20261106' in accounts/operator-grants.json to an id without a first name. Check accounts/ tests for the literal before changing it; this is a deploy-affecting file, so it goes through the normal promotion.\n\nVerify from a cloud thread afterwards: gh api repos/anthusai/prospectus --jq .security_and_analysis shows all four 'enabled'.\n",
+      "created_at": "2026-12-12T14:54:22.402416376Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.111682767Z",
-  "updated_at": "2026-12-12T14:48:36.111701472Z",
+  "updated_at": "2026-12-12T14:54:22.402429879Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

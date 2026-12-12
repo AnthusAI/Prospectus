@@ -9,10 +9,23 @@
   "creator": null,
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
-  "dependencies": [],
-  "comments": [],
+  "dependencies": [
+    {
+      "target": "kanbus-4ce1e485-2ccd-447f-894b-aa102988c4c1",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [
+    {
+      "id": "8fe13812-9164-4290-84aa-629ba5a6a539",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Wave 2, one Sonnet worker, after kanbus-4ce1e4 reports what DELETE really removes. Branch feature/kanbus-62b67c-contact-deletion.\n\nApproach\n1. scripts/delete-contact.ts, operator credentials on Ryan's Mac, modelled on scripts/export-newsletter-subscribers.ts and scripts/refile-intake-inbox.ts. Input: one email address read from a prompt or a file outside the repo (never a command-line argument, so it stays out of shell history). Default is a dry run that prints counts and object keys only, never the address or message.\n2. What it finds, using the same key derivations as the runtime (import them, do not re-implement): the prospect (search custom.contact_email through canonicalRequest), the identity claim (IdentityClaims key in server/identity.ts), receipt claims and inbox items for that address under intake-receipts/ (server/inbox.ts; needs a listing with operator credentials, as refile does), newsletter subscription objects (NewsletterService.subscriptionHash), leaving the hashed suppression object in place.\n3. With --apply and an approval variable naming account and bucket (same pattern as PROSPECTUS_MEMBERSHIP_INDEX_APPROVAL): delete the prospect through the API with its revision, then delete each control object, then delete every noncurrent version of each of those keys (s3 delete-object with version id). The operator's own credentials do this; no runtime role gains delete rights.\n4. Retention rule: propose in the PR a lifecycle rule on the CanonicalObjects bucket in infra/lib/prospectus-backend.ts, noncurrentVersionExpiration 90 days (same as the portal bucket). This changes recovery (kanbus-dec99f): after 90 days a deleted record cannot be restored. Ryan decides the number. The catalog's point-in-time history ages out in 35 days by itself; say so in docs.\n5. Docs: docs/OPERATIONS.md 'Deletion requests' section, docs/SECURITY.md retention paragraph, and reword the Leads button if the acceptance test shows it is a soft delete (src/lead-review.ts deleteConfirmationText).\n\nTests: unit tests with FileControlStore and a fake request (test/delete-contact.test.ts); extend test/integration/intake.integration.ts to run the finder against the real local API.\nReal backend test (Mac session B): dry run against a labelled test address, then --apply, then confirm with list-object-versions that nothing remains and that a new inquiry from that address files normally.\nDepends on: kanbus-4ce1e4 (facts), kanbus-6065fd (so a deleted address can write again).\n",
+      "created_at": "2026-12-12T14:54:22.387288928Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.163616524Z",
-  "updated_at": "2026-12-12T14:48:36.163638054Z",
+  "updated_at": "2026-12-12T14:54:22.452735480Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

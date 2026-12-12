@@ -9,10 +9,23 @@
   "creator": null,
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
   "labels": [],
-  "dependencies": [],
-  "comments": [],
+  "dependencies": [
+    {
+      "target": "kanbus-6065fd1d-b852-404d-b542-15a6f92c5857",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [
+    {
+      "id": "98e87754-a89d-49b6-bed5-d620c735b33b",
+      "author": "unknown",
+      "text": "PLAN (2026-12-12). Needs Ryan's yes on the rule change first (it reverses a scenario in features/lead-alerts.feature: 'A later message from an existing prospect raises no alert'). Wave 2, one Sonnet worker, after kanbus-6065fd merges, branch feature/kanbus-580466-known-contact-alerts.\n\nApproach\n1. features/lead-alerts.feature: replace that scenario with 'A later demo or contact inquiry from an existing prospect raises one alert that says the person is already known', and change 'A rejected lead raises no alert' to raise the needs-review alert. Waitlist inquiries still never alert.\n2. server/intake.ts process(): call alertOperatorsOfNewLead after the PATCH succeeds as well as after the create. Pass whether the prospect already existed.\n3. server/lead-alert.ts: add knownContact: boolean and priorReview to LeadAlertRequest; leadAlertFor no longer returns null for a rejected prospect, it downgrades to the uncertain path.\n4. lead-alerts/lead_alert_handler.py: title 'New demo inquiry from a known contact: <name>' when knownContact; severity unchanged (clean warning, uncertain or previously rejected info).\n5. Includes Part C of kanbus-4d6b90: mark leadAlerted after delivery, not before.\n6. Idempotency stays on inquiry id (stable_event_id), so replays still alert once. Volume guard: Caducus groups by product over 120 seconds already.\n\nFiles: server/intake.ts, server/lead-alert.ts, lead-alerts/lead_alert_handler.py, lead-alerts/tests/test_lead_alert_handler.py, test/lead-alert.test.ts, test/intake.test.ts, features/lead-alerts.feature.\n\nReal backend test (Mac session B): from an address that already has a prospect, submit a demo inquiry; expect one email whose title says known contact and whose link opens the existing prospect.\n",
+      "created_at": "2026-12-12T14:54:22.357373796Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-12T14:48:36.077682983Z",
-  "updated_at": "2026-12-12T14:48:36.077702959Z",
+  "updated_at": "2026-12-12T14:54:22.435515722Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
