@@ -68,10 +68,36 @@ Each additive slice is switched by a checked-in file that the pipeline reads. Ch
 | `accounts/lab-verifier.json` | The Cyclotron lab verifier: the external role `cyclotron-lab-verifier` (created by Cyclotron in its own account) and one Allow in the API access policy for two routes; it trusts the sites in `accounts/papyrus-sites.json` and needs at least one. Enable only after Cyclotron has deployed the role and Ryan has approved the synthesized policy change | `enabled: false` |
 | `accounts/operator-grants.json` | Operators who may read the whole directory | one reviewed grant |
 | `infra/cli-sign-in.json` | Remote CLI sign-in (see [ARCHITECTURE.md](ARCHITECTURE.md#remote-cli-sign-in-cli-login)): the pages Lambda `prospectus-cli-pages`, its four `/cli/*` routes and the `/cli/<*>` rewrite on the Amplify app. `broker: null` deploys the pages unconfigured (`503`); the broker's function ARN and URL are committed only after its stack is approved and deployed | `enabled: true` with the `prospectus-cli-broker` outputs (step 3) |
+| `infra/operational-alarms.json` | Operations alarms: SNS topic `prospectus-operations`, one email subscription, CloudWatch alarms on the API and intake functions and HTTP APIs, and two intake log metric filters (see [Alarms](#alarms)); new persistent resources, so `approval` must be a non-empty recorded approval before `enabled` is true | `enabled: false`, `approval: null` |
 | `evaluation-deployment.json` | Inquiry intake runtime, its mode (`synthetic-only` or `real-contacts`) and `spamLabelling` (`shadow` or `label`, see [INTAKE_SPAM.md](INTAKE_SPAM.md)) | `enabled: false`, `synthetic-only` here; `main` carries `enabled: true`, `real-contacts` since the engage-page change |
 | `intake-forms.json` | App waitlist and contact forms (see [ARCHITECTURE.md](ARCHITECTURE.md#integrating-an-apps-waitlist) and [the contact form](ARCHITECTURE.md#integrating-an-apps-contact-form)); a form needs `enabled: true` plus a recorded `approval`, and the `real-contacts` runtime | `babulus-waitlist-v1` is `enabled: true` for `https://babulus.anth.us` only (Ryan approved 2026-10-20, recorded in the entry); it collects real contacts once deployed, and acceptance is a labelled test signup after deploy. `papyrus-waitlist-v1` and `papyrus-contact-v1` are `enabled: true` for `https://p.apyr.us` only (Ryan approved 2026-10-21, recorded in each entry); enabling them adds, per form, one route, one Lambda integration and permission, one route throttle and the `https://p.apyr.us` CORS origin, and the `IntakeContactBaseUrl` output once. Acceptance is a labelled test message after deploy. `papyrus-newsletter-v1` is `enabled: true` for `https://p.apyr.us` only (Ryan approved 2026-10-21, recorded in the entry); enabling it adds its signup route, the confirm and unsubscribe page routes, the SES identity, configuration set, DNS records and token key in [Newsletter sending](#newsletter-sending), and the `IntakeNewsletterBaseUrl` output. Acceptance is a labelled test signup after deploy and SES production access |
 
 Whether a flag is deployed is a fact about the cloud account, not the repository. Check the Amplify build history before claiming an activation is live. The anth.us engage form is not a working Prospectus intake until the intake runtime is deployed and the public form's endpoint and privacy notice settings in AnthusAI/Anth.us-Papyrus point at the `EvaluationIntakeUrl` output.
+
+### Alarms
+
+`infra/operational-alarms.json` switches a plain SNS topic, `prospectus-operations`, with one email subscription, plus the alarms below. The topic does not go through Caducus, so the watchdog does not depend on what it watches. Every alarm uses a five-minute period, treats missing data as not breaching, and notifies the topic on alarm and on recovery.
+
+| Alarm | Condition |
+| --- | --- |
+| `prospectus-api-errors`, `prospectus-intake-errors` | Lambda `Errors` sum at least 1 |
+| `prospectus-api-throttles`, `prospectus-intake-throttles` | Lambda `Throttles` sum at least 1 |
+| `prospectus-intake-slow` | intake Lambda `Duration` p99 at least 45000 ms in 2 of 3 periods |
+| `prospectus-crm-api-5xx`, `prospectus-intake-api-5xx` | HTTP API `5xx` sum at least 5 |
+| `prospectus-intake-deferred` | metric filter `Prospectus/Intake` `DeferredOrFailed` on the events `intake_deferred`, `review_deferred`, `ledger_unavailable`, `inbox_unavailable`, `inbox_mark_failed`, `local_capacity`; sum at least 1 |
+| `prospectus-lead-alert-not-sent` | metric filter `LeadAlertFailed` on the event `lead_alert_failed`; sum at least 1 |
+
+The usage dead-letter alarms also notify the topic. The construct accepts further alarms (`leadAlertAlarms`) for the lead alert Lambda; none is wired yet.
+
+The address is never in the repository. At deploy time the subscription endpoint resolves the SSM parameter named by `subscriberParameterName`. To enable:
+
+1. On the Mac, once: `aws ssm put-parameter --name /prospectus/operations/alarm-email --type String --value <address>`.
+2. Merge a one-line pull request that sets `enabled` to true and records the approval text.
+3. After the deploy, click the confirmation link SNS emails to that address. Until then no alarm mail arrives.
+
+Check after enabling: `aws cloudwatch set-alarm-state --alarm-name prospectus-intake-errors --state-value ALARM --state-reason test` should send an email, and a normal test inquiry should not.
+
+Failed deploys are not alarmed here: GitHub emails the person who triggered a failed workflow run, and the Mac verification session confirms that mail reaches the operator.
 
 ### Known manual hosting
 

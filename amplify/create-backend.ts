@@ -5,6 +5,7 @@ import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
 import { Stack, Token, RemovalPolicy } from "aws-cdk-lib";
 import type { AccountsPlaneOptions } from "../infra/lib/accounts-plane";
 import type { CliSignInOptions } from "../infra/lib/cli-sign-in";
+import type { OperationalAlarmsOptions } from "../infra/lib/operational-alarms";
 import type { IntakeContactMode } from "../infra/lib/evaluation-intake";
 import type { IntakeFormConfig } from "../server/intake-forms";
 import type { SpamLabelling } from "../server/intake-spam-mode";
@@ -28,6 +29,7 @@ export function createProspectusBackend(
   intakeSpamLabelling: SpamLabelling = "shadow",
   cliSignIn?: CliSignInOptions,
   leadAlertsCode?: (stack: Stack) => Code,
+  operationalAlarms?: OperationalAlarmsOptions,
 ) {
   const context = JSON.parse(process.env.CDK_CONTEXT_JSON ?? "{}");
   if (
@@ -128,6 +130,7 @@ export function createProspectusBackend(
     intakeSpamLabelling,
     cliSignIn,
     leadAlertsCode?.(backend.stack),
+    operationalAlarms,
   );
   backend.addOutput({ custom: resources.outputs });
 

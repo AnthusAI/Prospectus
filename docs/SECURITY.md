@@ -168,6 +168,10 @@ Billing is planned, not built; the model is [BILLING.md](BILLING.md). These rule
 - Server-only SigV4 code lives in `server/` and `@anthus/prospectus-accounts-client/server`; never import it into a browser bundle, and never forward an arbitrary browser token in place of a verified session.
 - Real inquiry contacts are kept until the person asks for deletion (approved 2026-10-17 with privacy notice `contact-v1`). This covers the prospect, any `needs-review` prospect and every intake inbox item (`intake-receipts/` objects with `kind: "intake-inbox"`), which hold the full inquiry including name, email and message; a deletion request removes all of them. Inbox items add no access: they live in the prefix the intake role already reads and writes, and the operator refile script (`scripts/refile-intake-inbox.ts`) runs with the operator's own credentials, not the Lambda role. Logs for deferred filing carry reason codes only. Tests and previews use only made-up data and `.invalid` addresses.
 
+## Operations alarms
+
+The optional alarm topic carries only alarm names and states to a single email subscription whose address lives in an SSM parameter, never in the repository or the template source. The topic requires SSL, the construct adds no function and changes no runtime role, and the log metric filters match event names only, so no inquiry content is read or copied into a metric.
+
 ## Known limits
 
 - Local JWT verification does not consult Cognito revocation state, so central token-family revocation is not immediate. Sessions in each BFF must invalidate their own server session on logout, and production must choose revocation and maximum-session-age behavior explicitly.
