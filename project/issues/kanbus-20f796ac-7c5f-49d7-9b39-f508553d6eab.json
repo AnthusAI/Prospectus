@@ -1,0 +1,25 @@
+{
+  "id": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "title": "Follow-up work from the 2026-12-12 review",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-8bcd8c. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: see labels.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "epic",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [
+    "review-2026-12-12"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:40.210872325Z",
+  "updated_at": "2026-12-12T15:26:40.234356928Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "kanbus-22a11d3b-ec50-4891-8d8f-410b3f688964",
+  "title": "Decision: operations question",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-3cb2b6. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:41.028963548Z",
+  "updated_at": "2026-12-12T15:26:41.043233777Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

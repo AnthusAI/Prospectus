@@ -1,0 +1,26 @@
+{
+  "id": "kanbus-0a5a4c04-60f4-4196-a5bd-1d9ecfacf565",
+  "title": "Decision: record retention setting",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-4c0f1b. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:41.001140411Z",
+  "updated_at": "2026-12-12T15:26:41.014250007Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

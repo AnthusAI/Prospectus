@@ -1,0 +1,26 @@
+{
+  "id": "kanbus-c93ee496-c7bb-4d74-a0d9-e3ce277ede62",
+  "title": "Ryan: repository settings, part 2",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-0a20c9. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "chore",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-1",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:40.278784583Z",
+  "updated_at": "2026-12-12T15:26:40.292451138Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}

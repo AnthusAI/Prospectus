@@ -1,0 +1,31 @@
+{
+  "id": "kanbus-710dab63-8c81-4e31-9aa3-7ad0aa1a4a26",
+  "title": "Mac session B: checks after promotion 1",
+  "description": "Tracking issue. The full description, steps and acceptance criteria are on the private board in AnthusAI/Prospectus-web, issue prsw-72bfa2. Read it there before starting, and keep its detail out of this repository, its board, commit messages and pull requests.\n\nOwner: Ryan's Mac through Remote Control.\nStage and order: see the labels and the blocked-by links on this issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-4",
+    "owner-mac"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-c0364374-69ed-4c30-95b4-32384a834cdc",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:26:40.639289995Z",
+  "updated_at": "2026-12-12T15:26:41.473653645Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
+}
