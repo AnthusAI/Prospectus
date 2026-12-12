@@ -1,28 +1,26 @@
 {
   "id": "kanbus-0900f109-eb4f-41b4-a779-d85d816184cb",
-  "title": "Restate the priority order and stop starting epics until the core loop is proven live",
-  "description": "The 2026-10-17 order kept billing and closure design-only until sign-in, intake and invitations were live. Since then quota, billing with Stripe, cost accounting, CLI sign-in, newsletter and the lab verifier were built, while the end-to-end proof kanbus-6cf11d is still in progress and invitations kanbus-b2ddb4 is in the backlog. 13 epics are unfinished. Decision for Ryan: confirm a new order, or pause new epics until three things are each demonstrated live once: sign-in to account to product access; inquiry to alert to reply; invitation to membership. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "title": "Decision: restate the priority order and cap work in progress",
+  "description": "QUESTION\nWhat is the priority order now, and should new epics wait until the core loops are proven live?\n\nBACKGROUND\nThe 2026-10-17 order was: reliable sign-in to account to Cyclotron Lab access; contact intake; invitations; Prospectus-web; with billing and account closure design-only until those were live. Since then the repository gained a quota backend, billing with Stripe in progress (kanbus-a78bcd), cost accounting (kanbus-bb0b6c), CLI sign-in, newsletter double opt-in, the lab verifier and the Anthus One portal, while the end-to-end sign-in proof (kanbus-6cf11d) is still in progress since 2026-10-19 and invitations (kanbus-b2ddb4) are in the backlog. On 2026-12-12 the board had 13 unfinished epics and 107 unfinished issues, with one decision-maker.\n\nOPTIONS\nA (recommended).\n 1. This epic's priority 1 items.\n 2. Prove three loops live, once each, with a recorded acceptance run: sign-in to account to product access (kanbus-6cf11d); inquiry to alert to reply (lead alert issues in this epic); invitation to membership (kanbus-b2ddb4, kanbus-031445).\n 3. Then resume billing with Stripe, cost accounting and API-created Papyrus deployments (kanbus-b770c2).\n Parked until a customer asks: custom domains, bring-your-own Google client, CLI extensions.\n Rule: at most three epics in progress; a new epic starts only when one closes.\nB. Keep building as now; only this epic is inserted at the top.\nC. Ryan states a different order.\n\nAFTER THE ANSWER (coordinator)\nSet epic priorities with kbs, move parked epics to backlog, add the work-in-progress rule to AGENTS.md through a small pull request, and rewrite the \"Priority order\" line in project memory.\n\nBLOCKS\nNothing in this epic. It decides what follows it.\n\nHOW TO ANSWER\nReply in the project with the option letter, or the order you want. The coordinator records the answer as a comment here with kbs and closes the issue.",
   "type": "task",
   "status": "open",
   "priority": 2,
   "assignee": null,
   "creator": null,
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
-  "labels": [],
-  "dependencies": [],
-  "comments": [
-    {
-      "id": "ff092de2-45d2-40e0-bc1c-d0409adeb832",
-      "author": "unknown",
-      "text": "PLAN (2026-12-12). A decision for Ryan, no worker. Recommended order, to confirm or change:\n\n1. Safety of what is live: kanbus-20f796 priority 1 items (this epic).\n2. Prove three loops live, once each, with a recorded acceptance run: (a) sign-in to account to product access, kanbus-6cf11d; (b) inquiry to alert to reply, kanbus-4d6b90 and 580466; (c) invitation to membership, kanbus-b2ddb4 and 031445.\n3. Only then resume: billing with Stripe (kanbus-a78bcd), cost accounting (kanbus-bb0b6c), API-created Papyrus deployments (kanbus-b770c2).\nParked until a customer asks: custom domains, bring-your-own Google client, CLI extensions.\n\nMechanics once Ryan answers: the coordinator sets priorities with kbs on the epics above, moves parked epics to backlog, and rewrites the 'Priority order' line in project memory. Rule to add to AGENTS.md: at most three epics in progress; a new epic starts only when one closes.\n",
-      "created_at": "2026-12-12T14:54:22.234192095Z",
-      "comment_type": "default"
-    }
+  "labels": [
+    "decision",
+    "owner-ryan"
   ],
+  "dependencies": [],
+  "comments": [],
   "created_at": "2026-12-12T14:48:36.229902884Z",
-  "updated_at": "2026-12-12T14:54:22.234209842Z",
+  "updated_at": "2026-12-12T15:09:00.426556319Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
-  "custom": {}
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
 }

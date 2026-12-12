@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-a7018d12-646b-4deb-8e23-b320cf184d21",
+  "title": "Mac session A: check whether lead alerts are delivered today",
+  "description": "CONTEXT\nPR 161 and 162 added lead alerts: the intake Lambda (prospectus-intake-evaluation) invokes the Python Lambda prospectus-lead-alerts asynchronously, which puts one event on the default EventBridge bus of papyrus-production (source anthus.prospectus, detail-type \"Notification Requested\", kind lead.new). The account's Caducus operator listener is supposed to turn that into a grouped email from notify.anth.us. The listener drops unknown kinds, and the request to register lead.new on the Papyrus side (kanbus-ab568d) is still open. EventBridge accepts events that match no rule, so every step can report success while no email is sent. No acceptance run is recorded.\n\nWHO\nRyan on his Mac with a cloud thread through Remote Control, in the same session as the Delete forever acceptance test. Read-only AWS commands. About 15 minutes.\n\nSTEPS\n1. Use the three test inquiries from the acceptance-test issue. Note which were scored clean or uncertain (only those should alert).\n2. Wait five minutes. Did an operator email arrive for each? Record sender, subject and whether the link opens the right lead.\n3. aws logs tail /aws/lambda/prospectus-lead-alerts --since 30m. Expect one invocation per alerting inquiry. Record any line containing \"lead alert refused\" (reason text only) and any error.\n4. aws logs tail /aws/lambda/prospectus-intake-evaluation --since 30m and look for {\"event\":\"lead_alert_failed\"}.\n5. aws events list-rules --event-bus-name default, then for each candidate aws events describe-rule: is there a rule whose pattern matches source anthus.prospectus (or a prefix anthus.) and detail-type \"Notification Requested\"? Record the rule name and its target.\n6. If a rule exists, tail the target's log group for the same window and record whether lead.new was routed or dropped as an unknown kind.\n7. The thread writes the findings as a comment on this issue and on kanbus-ab568d, and closes this issue.\n\nACCEPTANCE CRITERIA\nA comment states one of: (a) emails arrive, with evidence; (b) events are emitted but no rule matches; (c) a rule matches but the listener drops the kind; (d) the alert Lambda is not invoked or refuses. For (b) and (c) the fix is on the Papyrus side: the coordinator pushes kanbus-ab568d through kanbus-2755969c (the Papyrus owner agent), and kanbus-036dab stays open until an email arrives.\n\nDEPENDENCIES\nNone. Blocks promotion 1 only in the sense that promotion 1's live check needs to know the baseline.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-2",
+    "owner-mac"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.649215610Z",
+  "updated_at": "2026-12-12T15:08:48.662462297Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

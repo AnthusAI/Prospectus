@@ -1,0 +1,29 @@
+{
+  "id": "kanbus-2574fae1-f23d-404b-805a-991c25fb7416",
+  "title": "Prospectus-web: correct the agent notes and file the missing CI issue",
+  "description": "CONTEXT\nAnthusAI/Prospectus-web is the private marketing site repository for pr.ospect.us (default branch main, its own Kanbus board with key prsw under project/). Its AGENTS.md was written in October and now misleads agents: it instructs agents to use a specific non-Claude model, while the project rule is that implementation workers use Sonnet 5.5; it says \"Current Prospectus infra account is cyclotron-production 682849160744\", while the Prospectus CRM runs in papyrus-production 712236451410; and it says \"No merge unless separately authorized\" without saying who authorizes. The repository has no .github/workflows directory, so nothing runs on pull requests. Board issue prsw-ca1648 (releases from main) has been blocked since 2026-10-17.\n\nBRANCH AND PR BASE\nRepository AnthusAI/Prospectus-web. Branch chore/agent-notes from origin/main. Pull request to main. The repository is private: keep it private, and never copy its content into the public Prospectus repository.\n\nFILES\n- AGENTS.md\n- project/ (through kbs with KANBUS_NO_DAEMON=1 KANBUS_REALTIME_TRANSPORT=none, never JSON edits)\n\nSTEPS\n1. Read the answer on the decision issue \"Decision: which AWS account serves pr.ospect.us, and archive anthus-one?\" in the Prospectus board. Do not start before it is answered.\n2. AGENTS.md: remove the sentence that names a model; replace it with \"Implementation workers use Sonnet 5.5 (project rule, 2026-10-17).\" Replace the infrastructure account sentence with the account from the decision, stated as \"the marketing site is hosted in <account>; the Prospectus CRM is in papyrus-production 712236451410\". Add: \"All AWS work runs on Ryan's Mac through Remote Control; cloud threads have no AWS access.\" Add: \"Merge to main only with Ryan's direction.\"\n3. Board: create one issue \"Add CI on pull requests (build, lint, test)\" describing that npm run build, npm run lint and npm test exist and nothing runs them, and that an earlier attempt (pull request 4) found GitHub Actions jobs never got a runner on this private repository, so the first step is for Ryan to check the organisation's Actions minutes or spending limit.\n4. Board: add a comment to prsw-ca1648 with the result of the Mac check from the decision issue (last pipeline execution status), and unblock or keep blocked accordingly.\n\nACCEPTANCE CRITERIA\n- AGENTS.md names no model other than the project rule, states the right account for each system, and states the AWS and merge rules.\n- The new board issue exists; prsw-ca1648 has a dated comment.\n- npm run lint passes.\n\nHOW TO TEST\nnpm run lint; kbs list.\n\nDEPENDENCIES\nBlocked by the decision issue named in step 1.\n\nOUT OF SCOPE\nFixing the pipeline or adding the CI workflow itself.\n\nWORKER RULES\n- Model: Sonnet 5.5. For this issue only, the repository is Prospectus-web: branch from origin/main and open the pull request to main, as stated above. Never commit to main directly, never merge your own pull request, never promote to main.\n- No AWS access from a cloud thread. Anything marked \"Mac\" is done by Ryan on his Mac and is not part of your pull request.\n- Write or change the feature file before the implementation. Code style: long descriptive names, no explanatory comments. Run npm run format before committing.\n- Before opening the pull request run: npm run lint, npm run typecheck, npm test, plus the extra commands listed under HOW TO TEST. Paste the results in the pull request.\n- Change Kanbus issues only with kbs commands (KANBUS_NO_DAEMON=1 KANBUS_REALTIME_TRANSPORT=none kbs ...), never by editing JSON. This issue lives on the Prospectus board, so report completion to the coordinator, who closes it.\n- The repository is public: no real names, email addresses, tokens or customer data in code, tests, fixtures, logs or the pull request. Test data uses made-up values and .invalid or example.com addresses.\n- If a step turns out to be wrong or blocked, stop and comment on this issue instead of improvising a different design.",
+  "type": "chore",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-3",
+    "wave-1",
+    "owner-worker"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-2167a1cf-81ab-4f68-9fe9-18a5cf06daef",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.774797678Z",
+  "updated_at": "2026-12-12T15:09:18.194375428Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

@@ -1,28 +1,26 @@
 {
   "id": "kanbus-4ce1e485-2ccd-447f-894b-aa102988c4c1",
-  "title": "Acceptance-test delete forever and bulk spam cleanup against the real backend",
-  "description": "PR 165 and 166 shipped delete forever and Select all likely spam to production on 2026-12-11 with unit tests against fakes only. From Ryan's Mac, with labelled test leads only: reject and undo one lead, bulk reject several, delete one forever, and record what the deployed Kanbus API does on DELETE (hard delete or tombstone, catalog row, S3 versions). Record the result here. Related: kanbus-810e44, kanbus-a61a31, kanbus-f770ad. Do this before Ryan's one-time junk cleanup. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "title": "Mac session A: acceptance-test Delete forever and bulk cleanup against production",
+  "description": "CONTEXT\nPR 165 added the Leads screen (src/admin/LeadsView.tsx, src/lead-review.ts): accept, reject, bulk \"Select all likely spam\", and Delete forever, which calls DELETE /api/issues/<id> with If-Match (src/client.ts). It was promoted on 2026-12-11 (PR 166) with unit tests against a fake client only. Nobody has seen what the deployed Kanbus API does on DELETE, and reading server/intake.ts suggests a deleted lead's address cannot file again (issue \"A new inquiry from a deleted lead's email address cannot be filed\"). Ryan's one-time junk cleanup (kanbus-f770ad) would be the first real run.\n\nWHO\nRyan on his Mac with a cloud thread connected through Remote Control (folder ~/Projects). The thread prepares commands and reads results; Ryan signs in to the AWS CLI with Touch ID (profile papyrus-production, account 712236451410, us-east-1). Read-only AWS commands only. About 30 minutes. Run it together with \"Mac session A: check whether lead alerts are delivered today\".\n\nRULES\nOnly labelled test leads: name starting with TEST, an address Ryan controls. Never print or paste a real contact's data into the thread. Do not bulk delete anything real in this session.\n\nSTEPS\n1. Submit three test inquiries through the public anth.us engage form: one demo request, two contact messages, each from a different address Ryan controls. Note the time. (The alert check issue uses the same submissions.)\n2. In https://prospectus.anth.us, Leads: confirm all three show under \"Needs review\". Record the spam verdict shown for each.\n3. Open one, set a follow-up date, \"Reject as not real\", then \"Undo rejection\". Record the status and follow-up date before and after. Expected today: the follow-up date is lost (covered by the leads list issue).\n4. In Leads select the three, \"Reject selected\", open the Rejected filter, select one, \"Delete forever\". Record the confirmation text and confirm the row is gone after a reload.\n5. Terminal, read only. Find the record's objects: aws s3api list-object-versions --bucket prospectus-records-712236451410 --prefix <workspace prefix> --query \"[Versions,DeleteMarkers][][?contains(Key, '<issue id>')]\". If the prefix is unknown, list the top-level prefixes first and narrow down. Record: is there a delete marker, a tombstone body, or an overwritten object; do older versions remain; were event or index objects written.\n6. Query the catalog: aws dynamodb query on table prospectus-catalog for the row whose path contains the issue id (use the by_type index with the prospect type scope if the key is unknown). Record whether the row is gone.\n7. Check the identity claim still exists: aws s3api list-object-versions with prefix _virtuus/cyclotron/prospectus/intake-identities/ and count only; then head the object whose key is sha256(workspace + newline + email) as computed by IdentityClaims.key in server/identity.ts (the thread computes the hash locally; do not print the address).\n8. Submit a new inquiry from the deleted lead's address. Wait two minutes. Record whether a prospect appears in Leads. Expected today: it does not. If it does not, leave it; after the refile fix ships, scripts/refile-intake-inbox.ts will file it.\n9. Leave the two remaining rejected test leads in place for Mac session B.\n10. The thread writes every observation as a comment on this issue with kbs and closes it.\n\nACCEPTANCE CRITERIA\nA comment on this issue answers, with evidence: (a) hard delete, delete marker or tombstone; (b) catalog row removed or not; (c) identity claim survives or not; (d) resubmission from the deleted address files or not, and the error class in the intake log if not (aws logs tail /aws/lambda/prospectus-intake-evaluation --since 10m, event names only); (e) reject and undo behaviour for status and follow-up date.\n\nWHAT THE RESULT DECIDES\n- The exact not-found handling in the refile fix.\n- Whether \"Delete forever\" is truthful wording (deletion-request script issue).\n- Whether kanbus-f770ad may use Delete forever, or only reject, before the fixes ship.\n\nDEPENDENCIES\nNone. Blocks the deletion-request script, the restore drill and promotion 1.",
   "type": "task",
   "status": "open",
   "priority": 1,
   "assignee": null,
   "creator": null,
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
-  "labels": [],
-  "dependencies": [],
-  "comments": [
-    {
-      "id": "6b33d8a5-5f83-4d1d-8c93-0187dc66b54a",
-      "author": "unknown",
-      "text": "PLAN (2026-12-12). Ryan on his Mac, Mac session A, about 30 minutes, before any code change and before kanbus-f770ad (junk cleanup). A cloud thread prepares the checklist and reads results through Remote Control; nothing is deployed.\n\nSteps (labelled test leads only: name starting TEST, an address Ryan controls)\n1. Submit three test inquiries through the anth.us form (one demo, two contact). Note whether an alert email arrives for each (feeds kanbus-4d6b90).\n2. In prospectus.anth.us, Leads: confirm they appear under Needs review. Reject one, then Undo rejection: confirm status and follow-up date before and after (feeds kanbus-2b3de7).\n3. Select the three, Reject selected, open the Rejected filter, Delete forever on one. Confirm the count in the dialog and that the row is gone after reload.\n4. From the terminal, read only: find the deleted issue's object key with aws s3api list-object-versions on prospectus-records-712236451410 filtered by the issue id; record whether there is a delete marker or a tombstone body, and whether older versions remain. Query the prospectus-catalog table for the same path and record whether the row is gone.\n5. Check the intake identity claim for that address still exists (key is intake-identities/<sha256 of workspace + newline + email>.json under the workspace control prefix).\n6. Submit again from the deleted lead's address. Record whether a prospect appears (expected today: it does not, see kanbus-6065fd). If it does not, leave it; the fix for 6065fd plus scripts/refile-intake-inbox.ts will file it later.\n7. Write the observations as a comment here.\n\nOutput decides: the wording of Delete forever (kanbus-62b67c), the not-found handling in kanbus-6065fd, and whether the junk cleanup may proceed. Rule until then: bulk reject is fine (undoable), bulk delete forever waits.\n",
-      "created_at": "2026-12-12T14:54:22.326999724Z",
-      "comment_type": "default"
-    }
+  "labels": [
+    "stage-2",
+    "owner-mac"
   ],
+  "dependencies": [],
+  "comments": [],
   "created_at": "2026-12-12T14:48:36.043171755Z",
-  "updated_at": "2026-12-12T14:54:22.327017505Z",
+  "updated_at": "2026-12-12T15:09:00.339185486Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
-  "custom": {}
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
 }

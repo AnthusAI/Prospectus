@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-0a5a4c04-60f4-4196-a5bd-1d9ecfacf565",
+  "title": "Decision: retention period for old record versions",
+  "description": "QUESTION\nHow long should old (noncurrent) versions of records in the bucket prospectus-records-712236451410 be kept before S3 expires them?\n\nBACKGROUND\nThe bucket is versioned with no expiry, so every edit and every deleted record is kept forever. That is good for recovery and bad for the deletion promise in the privacy notice: \"Delete forever\" and a deletion request leave old versions behind unless someone removes them by hand. The deletion-request script (kanbus-62b67c) removes old versions for one address explicitly; a lifecycle rule handles everything else.\n\nOPTIONS\nA (recommended). 90 days, the same as the Anthus One portal bucket. A mistaken delete or bad release can be undone for 90 days; after that it cannot.\nB. 30 days.\nC. 365 days.\nD. No expiry; rely only on the script for deletion requests.\n\nBLOCKS\nStep 5 of the deletion-request script issue (kanbus-62b67c), and one sentence of the restore runbook.\n\nHOW TO ANSWER\nReply in the project with the option letter. The coordinator records the answer as a comment here with kbs and closes the issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:49.042761880Z",
+  "updated_at": "2026-12-12T15:08:49.055505764Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

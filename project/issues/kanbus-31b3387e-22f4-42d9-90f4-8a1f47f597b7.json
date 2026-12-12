@@ -1,28 +1,32 @@
 {
   "id": "kanbus-31b3387e-22f4-42d9-90f4-8a1f47f597b7",
-  "title": "Protect main and develop, and gate production deploys on Ryan's approval",
-  "description": "GitHub reports no branch protection and no rulesets on AnthusAI/Prospectus; a merge to main deploys production and the rule 'merge to main only with direction' is unenforced. PR 165 (806 lines, delete forever) merged 14 minutes after opening and reached production 23 minutes later with no review. Do (repo admin, Ryan): a ruleset on main and develop requiring a pull request and the CI 'application' check, blocking force pushes and deletion; a GitHub environment 'production' with Ryan as required reviewer; then a small PR adding 'environment: production' to the deploy job in .github/workflows/ci.yml (check that the reusable Papyrus workflow accepts it). Acceptance: a push to main without approval does not start an Amplify job. Review doc: https://claude.ai/artifact/VHXxGJyUB12FaicJPnQFuf. Implementation workers use Sonnet 5.5; AWS steps run on Ryan's Mac.",
+  "title": "Add a production approval job to the deploy workflow",
+  "description": "CONTEXT\nMerging to main deploys production: in .github/workflows/ci.yml the job \"deploy\" (needs: application; if push to refs/heads/main) calls the reusable workflow AnthusAI/Papyrus/.github/workflows/amplify-deploy.yml at a pinned commit, which assumes the role prospectus-github-deploy through GitHub OIDC and starts one Amplify job. Nothing requires a person to approve. Ryan is creating a GitHub environment named production with himself as required reviewer (separate issue, must be done first).\n\nA job that calls a reusable workflow (uses: at job level) cannot carry an environment key, so the gate must be its own job.\n\nBRANCH AND PR BASE\nBranch chore/kanbus-31b338-production-gate from origin/develop. Pull request to develop.\n\nFILES\n- .github/workflows/ci.yml\n- docs/OPERATIONS.md (section \"Delivery\")\n- AGENTS.md (section \"Git workflow\")\nDo not touch infra/github-deploy/prospectus-github-deploy-role.template.yaml.\n\nSTEPS\n1. In ci.yml add a job approve-production: runs-on ubuntu-latest; needs: application; the same if condition as deploy (github.event_name == 'push' && github.ref == 'refs/heads/main'); environment: production; one step that echoes the commit SHA being released. No permissions beyond the workflow default (contents: read).\n2. Change deploy to needs: [application, approve-production]. Leave its uses line, pin, inputs and permissions exactly as they are.\n3. Update the comment at the top of ci.yml: merge to main deploys once, after green CI and Ryan's approval of the production environment.\n4. docs/OPERATIONS.md \"Delivery\": state that the release run pauses at approve-production until Ryan approves it in the Actions run page, and that a rejected or expired approval deploys nothing.\n5. AGENTS.md \"Git workflow\": add that agents never approve the production environment and that a promotion is finished only when the Amplify job is green.\n6. In the pull request description explain why the role's trust policy is unchanged: the deploy job, not the gate job, requests the OIDC token, so its subject stays repo:AnthusAI/Prospectus:ref:refs/heads/main, which is what the trust policy allows. An environment on the deploy job itself would change the subject to ...:environment:production and break the role.\n\nACCEPTANCE CRITERIA\n- On a pull request and on a push to develop, approve-production and deploy are skipped and application runs as before.\n- The workflow file parses (the CI run on the pull request starts).\n- The trust policy template is untouched; the reusable workflow pin is untouched.\n- Docs and AGENTS.md describe the approval step.\n\nHOW TO TEST\n- npm run lint (prettier covers only ts, tsx, mjs, js; check the YAML by eye and by the CI run on the pull request).\n- Real test happens at promotion 1 (separate issue): the run must pause at approve-production and no Amplify job may start before Ryan approves.\n\nDEPENDENCIES\nBlocked by \"Ryan: add a ruleset on main and develop and a production environment\". Do not let this merge before the coordinator confirms the environment exists.\n\nOUT OF SCOPE\nChanging the Papyrus reusable workflow; any IAM change.\n\nWORKER RULES\n- Model: Sonnet 5.5. Branch from origin/develop; open the pull request to develop. Never commit to develop or main, never merge your own pull request, never promote to main.\n- No AWS access from a cloud thread. Anything marked \"Mac\" is done by Ryan on his Mac and is not part of your pull request.\n- Write or change the feature file before the implementation. Code style: long descriptive names, no explanatory comments. Run npm run format before committing.\n- Before opening the pull request run: npm run lint, npm run typecheck, npm test, plus the extra commands listed under HOW TO TEST. Paste the results in the pull request.\n- Change Kanbus issues only with kbs commands (KANBUS_NO_DAEMON=1 KANBUS_REALTIME_TRANSPORT=none kbs ...), never by editing JSON. In the same branch, add a comment to this issue with what you did and close it.\n- The repository is public: no real names, email addresses, tokens or customer data in code, tests, fixtures, logs or the pull request. Test data uses made-up values and .invalid or example.com addresses.\n- If a step turns out to be wrong or blocked, stop and comment on this issue instead of improvising a different design.",
   "type": "chore",
   "status": "open",
   "priority": 1,
   "assignee": null,
   "creator": null,
   "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
-  "labels": [],
-  "dependencies": [],
-  "comments": [
+  "labels": [
+    "stage-3",
+    "wave-1",
+    "owner-worker"
+  ],
+  "dependencies": [
     {
-      "id": "8e0aafb9-8a20-4b78-84cd-5d55093b2443",
-      "author": "unknown",
-      "text": "PLAN (2026-12-12). Two steps for Ryan in GitHub settings (about 10 minutes), then one small PR by a Sonnet worker.\n\nRyan, AnthusAI/Prospectus settings\n1. Rules, Rulesets, new branch ruleset targeting main and develop: require a pull request before merging (0 approvals, since Ryan is the only human), require status check 'application', block force pushes, restrict deletions. Leave bypass empty.\n2. Environments, new environment 'production': required reviewers = endymion, and tick 'Prevent self-review' OFF (Ryan must be able to approve runs triggered by his own merge). Deployment branches: main only.\nNote: with 0 required approvals an agent holding Ryan's token can still merge to main, so step 2 is the real gate. The approval happens in the GitHub Actions run page or the mobile app, which agents cannot press.\n\nWorker PR (wave 1, branch chore/kanbus-31b338-production-gate, file .github/workflows/ci.yml only)\n- A job that calls a reusable workflow cannot carry 'environment', so add a job 'approve-production' (runs-on ubuntu-latest, environment: production, needs: application, same 'if' as deploy, one echo step) and make deploy need it.\n- The deploy job itself still assumes the role, so its OIDC subject stays repo:AnthusAI/Prospectus:ref:refs/heads/main and infra/github-deploy/prospectus-github-deploy-role.template.yaml needs no change. State this in the PR and keep the trust policy untouched.\n- Update docs/OPERATIONS.md 'Delivery' and AGENTS.md 'Git workflow': promotion waits for Ryan's approval of the production environment.\n\nTest: merge the worker PR to develop, promote; the run must pause at approve-production, and no Amplify job starts until Ryan approves. Then try a direct push to develop from a scratch branch and confirm the ruleset refuses it.\n\nOrder: Ryan's two settings first (the environment must exist before the PR merges, otherwise GitHub auto-creates it with no reviewers). Independent of all other issues; do it before the wave 1 promotion so that promotion is the first one gated.\n",
-      "created_at": "2026-12-12T14:54:22.312163242Z",
-      "comment_type": "default"
+      "target": "kanbus-c93ee496-c7bb-4d74-a0d9-e3ce277ede62",
+      "type": "blocked-by"
     }
   ],
+  "comments": [],
   "created_at": "2026-12-12T14:48:36.094596490Z",
-  "updated_at": "2026-12-12T14:54:22.312179672Z",
+  "updated_at": "2026-12-12T15:09:00.478178781Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
-  "custom": {}
+  "custom": {
+    "project_label": "kanbus",
+    "source": "shared"
+  }
 }

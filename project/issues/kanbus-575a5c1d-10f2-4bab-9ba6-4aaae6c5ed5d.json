@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-575a5c1d-10f2-4bab-9ba6-4aaae6c5ed5d",
+  "title": "Write the restore runbook from the drill",
+  "description": "CONTEXT\nRyan rehearsed restoring a deleted prospect in Mac session B (issue \"Mac session B: rehearse restoring a deleted prospect\"). The exact commands and the measured time are in a comment on that issue. docs/OPERATIONS.md has no restore section.\n\nBRANCH AND PR BASE\nBranch docs/kanbus-restore-runbook from origin/develop. Pull request to develop. Docs only.\n\nFILES\n- docs/OPERATIONS.md (new section \"Restoring a deleted record\")\n- docs/SECURITY.md (one sentence in the storage paragraph pointing to it)\n\nSTEPS\n1. Read the drill comment. Write the section: when to use it; who runs it (Ryan on his Mac, profile papyrus-production); how to find the object versions for an issue id; the restore command for each case the drill met (delete marker, tombstone); the catalog step; how to confirm in the app; the measured time for one record; how to do it for many records (a loop over ids from a file kept outside the repository).\n2. State the limits: old versions expire after the retention period decided in \"Decision: retention period for old record versions\" (write the number that was decided, or \"no expiry today\" if undecided); the catalog's point-in-time recovery reaches back 35 days; a record removed by the deletion-request script is intentionally unrecoverable.\n3. No contact data, no real ids, no account secrets in the examples.\n\nACCEPTANCE CRITERIA\nA person who has not seen the drill can restore one deleted prospect by following the section. npm run lint passes.\n\nDEPENDENCIES\nBlocked by the restore drill issue.\n\nWORKER RULES\n- Model: Sonnet 5.5. Branch from origin/develop; open the pull request to develop. Never commit to develop or main, never merge your own pull request, never promote to main.\n- No AWS access from a cloud thread. Anything marked \"Mac\" is done by Ryan on his Mac and is not part of your pull request.\n- Write or change the feature file before the implementation. Code style: long descriptive names, no explanatory comments. Run npm run format before committing.\n- Before opening the pull request run: npm run lint, npm run typecheck, npm test, plus the extra commands listed under HOW TO TEST. Paste the results in the pull request.\n- Change Kanbus issues only with kbs commands (KANBUS_NO_DAEMON=1 KANBUS_REALTIME_TRANSPORT=none kbs ...), never by editing JSON. In the same branch, add a comment to this issue with what you did and close it.\n- The repository is public: no real names, email addresses, tokens or customer data in code, tests, fixtures, logs or the pull request. Test data uses made-up values and .invalid or example.com addresses.\n- If a step turns out to be wrong or blocked, stop and comment on this issue instead of improvising a different design.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-4",
+    "owner-worker"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-dec99f29-e1ab-4845-8bed-16230f7d1cd0",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.868906859Z",
+  "updated_at": "2026-12-12T15:08:49.226536588Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

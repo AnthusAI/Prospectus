@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-2167a1cf-81ab-4f68-9fe9-18a5cf06daef",
+  "title": "Decision: which AWS account serves pr.ospect.us, and archive anthus-one?",
+  "description": "QUESTIONS\n1. Which AWS account hosts the pr.ospect.us marketing site today, and is its release pipeline from main working? Prospectus-web AGENTS.md says cyclotron-production 682849160744; board issue prsw-ca1648 says releases have been blocked since 2026-10-17 (the pipeline's Source stage could not read the private repository). A change was merged to Prospectus-web main on 2026-12-11; nobody has checked whether it deployed.\n2. May the repository anthusai/anthus-one be archived? The Anthus One portal was built inside the Prospectus repository and is hosted at one.anth.us; anthus-one holds one closed pull request and nothing else.\n\nHOW TO FIND THE ANSWER TO 1 (Mac, 5 minutes, read only)\naws codepipeline list-pipelines and get-pipeline-state for the marketing pipeline in each candidate profile; record the account and the last execution status. Or simply open https://pr.ospect.us and check whether the footer change from 2026-12-11 is live.\n\nOPTIONS FOR 2\nA (recommended). Archive it (reversible in GitHub settings).\nB. Keep it for a future split of the portal.\n\nBLOCKS\n\"Prospectus-web: correct the agent notes and file the missing CI issue\".\n\nHOW TO ANSWER\nReply in the project with the option letter. The coordinator records the answer as a comment here with kbs and closes the issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:49.093150247Z",
+  "updated_at": "2026-12-12T15:08:49.106173685Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

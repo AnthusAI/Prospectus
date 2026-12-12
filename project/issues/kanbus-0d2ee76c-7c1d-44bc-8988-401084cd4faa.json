@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-0d2ee76c-7c1d-44bc-8988-401084cd4faa",
+  "title": "Decision: build a test workspace or keep testing with labelled records in production?",
+  "description": "QUESTION\nAfter reading the \"Test workspace proposal\" section that the smoke script issue (kanbus-0f011d) adds to docs/OPERATIONS.md: build it or not?\n\nBACKGROUND\nProduction is the only environment, which is why Delete forever shipped untested. The plan for this epic tests with labelled test records in production from Ryan's Mac. A second workspace in the same account would let agents and dev:cloud run destructive tests safely, at the cost of more infrastructure to review and maintain.\n\nOPTIONS\nA. Build the test workspace as proposed (becomes a new story after this epic).\nB (recommended for now). Do not build it yet; keep the smoke script, the Mac acceptance sessions and the rule that every promotion names what has never run against real storage. Revisit when a second person deploys or a paying customer depends on the system.\nC. Build a full second stack in a separate account.\n\nBLOCKS\nNothing in this epic.\n\nHOW TO ANSWER\nReply in the project with the option letter. The coordinator records the answer as a comment here with kbs and closes the issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-0f011d31-140f-4b66-af08-d8ae4fd914fd",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:49.118771909Z",
+  "updated_at": "2026-12-12T15:08:49.543417107Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

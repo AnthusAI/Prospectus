@@ -1,0 +1,69 @@
+{
+  "id": "kanbus-c0364374-69ed-4c30-95b4-32384a834cdc",
+  "title": "Promotion 1: release wave 1 to production through the approval gate",
+  "description": "CONTEXT\nWave 1 of the review fixes lands on develop as separate pull requests. This issue is the single promotion of develop to main that releases them, and the first release that must pass through the new production approval. Promotions are pull requests from develop to main with a merge commit (AGENTS.md \"Git workflow\"); merging one starts the deploy.\n\nWHO\nThe coordinator prepares; Ryan reviews, merges and approves. No worker.\n\nINCLUDED (each must be merged to develop first)\n- A new inquiry from a deleted lead's email address cannot be filed (kanbus-6065fd)\n- Leads list fixes (kanbus-2b3de7)\n- Lead alert failures: failure queue and alarms (kanbus-4d6b90)\n- Alarm on intake and API failures by email (kanbus-01dec1), merged with its flag disabled\n- Add a production approval job to the deploy workflow (kanbus-31b338)\n- Post-deploy smoke script and rollback steps (kanbus-0f011d)\n- Board reconciliation (kanbus-203154)\n\nSTEPS\n1. Coordinator: confirm both Mac session A issues are closed and their findings were taken into the refile fix.\n2. Coordinator: confirm Ryan's ruleset and production environment exist (gh api repos/anthusai/prospectus/rulesets and .../environments).\n3. Coordinator: open the promotion pull request develop to main. In the description list each included issue, and under \"New AWS resources in this release\" paste the lists from the lead alert failures and operational alarms pull requests (queue, alarms, policy statement; the operational alarms flag is still disabled, so its resources are not created yet).\n4. Coordinator: ask one independent reviewer thread to read the promotion diff with a single question: what in this diff has never run against real storage, and is each such thing covered by a step in Mac session B? Record the answer on this issue.\n5. Ryan: read the description, merge the promotion pull request, then approve the production environment in the Actions run. Expected: the run pauses at approve-production; no Amplify job exists until approval.\n6. Coordinator: watch the run; when the Amplify job is green, start Mac session B.\n7. If the run fails or the smoke check fails: follow \"Rollback\" in docs/OPERATIONS.md (revert pull request to main), and record what happened here.\n\nACCEPTANCE CRITERIA\n- The release run shows an approval by Ryan before the deploy job started.\n- The Amplify job for the promotion commit is green.\n- Mac session B's smoke check passes.\n\nDEPENDENCIES\nBlocked by every included issue, by both Mac session A issues, by the ruleset and environment issue, and by the decision to approve the new AWS resources.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-4",
+    "owner-coordinator",
+    "owner-ryan"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-6065fd1d-b852-404d-b542-15a6f92c5857",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-2b3de72c-7bd7-4426-b9b1-9f825f4ff357",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-4d6b90d9-cef8-4179-97d7-7e0ab0a60506",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-01dec15c-7e00-4d26-827f-e9068549b3ba",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-31b3387e-22f4-42d9-90f4-8a1f47f597b7",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-0f011d31-140f-4b66-af08-d8ae4fd914fd",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-203154a8-8689-443d-bb3f-97b433a07c2b",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-4ce1e485-2ccd-447f-894b-aa102988c4c1",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-a7018d12-646b-4deb-8e23-b320cf184d21",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-c93ee496-c7bb-4d74-a0d9-e3ce277ede62",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-1f2363e7-9ca8-41c1-bbd9-abfbd5563204",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.801705574Z",
+  "updated_at": "2026-12-12T15:08:49.408642966Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

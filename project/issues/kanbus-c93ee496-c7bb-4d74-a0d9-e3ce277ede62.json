@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-c93ee496-c7bb-4d74-a0d9-e3ce277ede62",
+  "title": "Ryan: add a ruleset on main and develop and a production environment with required approval",
+  "description": "CONTEXT\nOn 2026-12-12 GitHub reported no branch protection and no rulesets on AnthusAI/Prospectus. A merge to main deploys production (the deploy job in .github/workflows/ci.yml starts an Amplify release). The rule \"merge to main only with direction\" in AGENTS.md is enforced by nothing, and agents work with a token that can merge. PR 165 (806 lines, including Delete forever) merged 14 minutes after opening and was in production 23 minutes later with no review.\n\nWHO\nRyan, as repository admin. About 10 minutes. No code. The matching workflow change is a separate worker issue (\"Add a production approval job to the deploy workflow\") that must merge AFTER this is done.\n\nSTEPS\n1. Settings, Rules, Rulesets, New branch ruleset. Name: protect-main-and-develop. Enforcement: Active. Target branches: main and develop. Bypass list: empty.\n2. Rules to tick: Restrict deletions; Block force pushes; Require a pull request before merging with required approvals 0 (Ryan is the only human reviewer, so 1 would block everything); Require status checks to pass, add the check named \"application\".\n3. Settings, Environments, New environment. Name exactly: production. Required reviewers: endymion. Leave \"Prevent self-review\" unticked, so Ryan can approve a run his own merge started. Deployment branches and tags: Selected, add main.\n4. Tell the coordinator both exist.\n\nWHY BOTH\nWith 0 required approvals, a session holding Ryan's token can still merge a green pull request into main. The environment is the real gate: the deploy waits for an approval click in the Actions run page or the GitHub mobile app, which no agent can give. The approval record is also the proof that a person released it.\n\nACCEPTANCE CRITERIA\n- gh api repos/anthusai/prospectus/rulesets lists the ruleset (a cloud thread can verify).\n- gh api repos/anthusai/prospectus/environments lists production with a required reviewer.\n- A direct push to develop from a scratch commit is refused.\n\nDEPENDENCIES\nNone. Blocks the worker issue for the workflow change: if that pull request merges before the environment exists, GitHub creates the environment automatically with no reviewer and the gate is empty.",
+  "type": "chore",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-1",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.598518842Z",
+  "updated_at": "2026-12-12T15:08:48.613869609Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

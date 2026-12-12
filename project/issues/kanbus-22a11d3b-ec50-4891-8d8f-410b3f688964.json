@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-22a11d3b-ec50-4891-8d8f-410b3f688964",
+  "title": "Decision: keep an offline copy of the site-subject secret?",
+  "description": "QUESTION\nShould a copy of the SSM parameter /prospectus/central-accounts/site-subject/v1 exist outside AWS?\n\nBACKGROUND\nPublic-reader Papyrus sites know each reader only by a pairwise subject derived from this secret (docs/SECURITY.md \"Public-reader site subjects\"). It was generated once by a create-only custom resource and can never be rotated or regenerated: a new value turns every reader into a stranger and orphans their data. It exists in exactly one parameter in one account. If that parameter is deleted by mistake, nothing can bring it back.\n\nOPTIONS\nA (recommended). You copy the value once, on your Mac, into your password manager (aws ssm get-parameter --with-decryption piped straight to the clipboard, never printed or pasted into a thread). Record here only that it was done and the date.\nB. No copy; accept the risk. Record that it was accepted.\n\nBLOCKS\nNothing. It is a step in the restore drill issue.\n\nHOW TO ANSWER\nReply in the project with the option letter. The coordinator records the answer as a comment here with kbs and closes the issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:49.068057072Z",
+  "updated_at": "2026-12-12T15:08:49.080635960Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

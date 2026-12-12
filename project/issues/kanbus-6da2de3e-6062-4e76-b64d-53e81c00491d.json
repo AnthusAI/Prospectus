@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-6da2de3e-6062-4e76-b64d-53e81c00491d",
+  "title": "Weekly operator digest: new leads, pending inbox items, likely spam, leads with no follow-up (design first)",
+  "description": "CONTEXT\nNothing measures whether the inquiry funnel works: no count of inquiries per week, pending inbox items, spam rate or leads without a follow-up. Alarms (kanbus-01dec1) catch failures; a digest catches silence and neglect. Spam labelling went live after 5 reviewed verdicts instead of the planned 20, so a weekly look at the likely-spam count is also the false-positive check.\n\nWHY IT IS NOT IN WAVE 1\nIt needs a scheduled reader with list access to the intake inbox prefix and read access to prospects, which is a new Lambda and role. New persistent IAM needs Ryan's approval, so design comes first.\n\nDESIGN TASK (one worker, docs only, branch docs/kanbus-weekly-digest, pull request to develop)\nWrite a section in docs/OPERATIONS.md or a short docs/DIGEST.md covering: the five numbers (new demo and contact inquiries in 7 days; inbox items still pending; prospects labelled likely spam in 7 days and how many were later corrected; leads in Needs review older than 2 days; accepted leads with no next_follow_up_at); where each comes from (CRM query through canonicalRequest, inbox listing as scripts/refile-intake-inbox.ts does); delivery (the SNS topic from kanbus-01dec1, or Caducus); the exact role and schedule it would need; and a zero-infrastructure alternative: the same numbers printed by an operator script Ryan runs on his Mac on Mondays. Recommend one.\n\nACCEPTANCE CRITERIA\nThe design names every permission it needs and Ryan can answer build or not from it.\n\nDEPENDENCIES\nAfter promotion 1. Not blocking anything.",
+  "type": "story",
+  "status": "open",
+  "priority": 3,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "later",
+    "owner-worker"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-c0364374-69ed-4c30-95b4-32384a834cdc",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.949402277Z",
+  "updated_at": "2026-12-12T15:08:49.526809092Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

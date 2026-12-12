@@ -1,0 +1,28 @@
+{
+  "id": "kanbus-710dab63-8c81-4e31-9aa3-7ad0aa1a4a26",
+  "title": "Mac session B: live checks after promotion 1",
+  "description": "CONTEXT\nPromotion 1 releases the wave 1 fixes. Each has one behaviour that only the live system can prove. This session runs them all in one sitting.\n\nWHO\nRyan on his Mac with a cloud thread through Remote Control (AWS CLI, profile papyrus-production, Touch ID). About 60 minutes including the restore drill (separate issue, run at the end). Test leads only (name starting TEST, addresses Ryan controls); never print real contact data.\n\nSTEPS\n1. Smoke check: AWS_PROFILE=papyrus-production node --import tsx scripts/smoke-production.ts. All lines PASS. Then once with --submit and PROSPECTUS_SMOKE_EMAIL set; a prospect id is printed; reject that lead in the Leads screen.\n2. Deleted address can write again (kanbus-6065fd): take one of the rejected test leads left by session A, Delete forever, then submit a new inquiry from the same address on anth.us. Pass: a new prospect appears within two minutes. Also check the inquiry that session A left pending for the earlier deleted address: run scripts/refile-intake-inbox.ts without --apply (counts only), then with --apply; pass: pending count drops and the prospect appears.\n3. Leads list (kanbus-2b3de7): on a test lead set a follow-up date, reject, undo; pass: status and date return. Open the Needs review filter; pass: current customers and hand-created prospects are not listed, and the counts on the filters match after a reload.\n4. Lead alert failure path (kanbus-4d6b90): aws lambda invoke --function-name prospectus-lead-alerts --invocation-type Event --cli-binary-format raw-in-base64-out --payload '{\"spamVerdict\":\"clean\"}' /dev/null. Within five minutes: aws sqs get-queue-attributes on prospectus-lead-alert-failures shows one visible message and aws cloudwatch describe-alarms shows both lead alert alarms in ALARM. Then aws sqs purge-queue (Ryan confirms).\n5. Operational alarms (kanbus-01dec1): create the SSM parameter for the alarm address (command in docs/OPERATIONS.md), then the coordinator opens the one-line pull request that sets infra/operational-alarms.json enabled true with Ryan's approval text; that goes out with promotion 2 or as its own small promotion, Ryan's choice. Once deployed: click the SNS confirmation email; aws cloudwatch set-alarm-state --alarm-name prospectus-intake-errors --state-value ALARM --state-reason \"session B test\"; pass: an email arrives, and a second one when it returns to OK.\n6. Lead alert delivery: if session A found that no email arrives, check again now and record whether the Papyrus-side registration (kanbus-ab568d) has landed.\n7. GitHub failure emails: confirm Ryan received GitHub's email for any failed run in the last month, or note that he has notifications off.\n8. Run the restore drill issue.\n9. The thread records each result as a comment on this issue and on the matching fix issue, then closes this issue.\n\nACCEPTANCE CRITERIA\nEvery step has PASS or a filed bug. A failure in steps 1 to 3 triggers the rollback decision with Ryan before anything else.\n\nDEPENDENCIES\nBlocked by promotion 1.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-4",
+    "owner-mac"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-c0364374-69ed-4c30-95b4-32384a834cdc",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.827335374Z",
+  "updated_at": "2026-12-12T15:08:49.425367900Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

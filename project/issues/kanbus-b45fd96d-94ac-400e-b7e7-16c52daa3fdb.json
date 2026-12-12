@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-b45fd96d-94ac-400e-b7e7-16c52daa3fdb",
+  "title": "Decision: alert on inquiries from people already in the CRM?",
+  "description": "QUESTION\nShould a new demo or contact inquiry from a person who already has a prospect send an operator alert, and should a previously rejected person's new inquiry send a needs-review alert?\n\nBACKGROUND\nOn 2026-12-11 the rule was: alert once per newly created prospect; a later message from an existing prospect raises nothing; a rejected lead raises nothing (features/lead-alerts.feature). Effect: a waitlist member or past contact who asks for a demo produces no email, and a person rejected by mistake can never reach you through an alert again.\n\nOPTIONS\nA (recommended). Alert on every demo or contact inquiry scored clean or uncertain. The title says \"known contact\". A previously rejected person alerts at the lower needs-review severity. Waitlist and newsletter signups never alert. Cost: a persistent sender can produce more emails; Caducus already groups alerts over 120 seconds.\nB. Alert for known contacts, but keep rejected people silent.\nC. Keep the 2026-12-11 rule.\n\nBLOCKS\n\"Alert on a new demo or contact inquiry from a person already in the CRM\" (kanbus-580466).\n\nHOW TO ANSWER\nReply in the project with the option letter. The coordinator records the answer as a comment here with kbs and closes the issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.975069281Z",
+  "updated_at": "2026-12-12T15:08:48.988203782Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

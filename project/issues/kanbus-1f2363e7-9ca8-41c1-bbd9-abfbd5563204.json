@@ -1,0 +1,23 @@
+{
+  "id": "kanbus-1f2363e7-9ca8-41c1-bbd9-abfbd5563204",
+  "title": "Decision: approve the new AWS resources for alarms and the failure queue?",
+  "description": "QUESTION\nMay these new persistent resources be created in papyrus-production (712236451410)?\n\nRESOURCES\nFrom \"Lead alert failures\" (kanbus-4d6b90): one SQS queue prospectus-lead-alert-failures (encrypted, 14 day retention; it will hold failed alert requests: name, company, message excerpt, no email address); two CloudWatch alarms; one policy statement letting the alert Lambda send to that queue.\nFrom \"Alarm on intake and API failures by email\" (kanbus-01dec1): one SNS topic prospectus-operations with one email subscription to you; about nine CloudWatch alarms; two Logs metric filters on the intake log group. Plus one SSM String parameter holding your alarm address, which you create yourself on the Mac so the address never enters the public repository.\nCost: a few dollars a month at most (alarms are about $0.10 each; SNS email and SQS at this volume are effectively free).\nNo new roles. No change to any existing role except the one statement above.\n\nOPTIONS\nA (recommended). Approve all, subject to reading the exact synthesized list in each pull request.\nB. Approve the failure queue and its alarms only.\nC. Decline; say what to change.\n\nBLOCKS\nPromotion 1 (the queue ships there) and enabling the alarms flag.\n\nHOW TO ANSWER\nReply in the project with the option letter. The coordinator records the answer as a comment here with kbs and closes the issue.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "decision",
+    "owner-ryan"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:49.016765054Z",
+  "updated_at": "2026-12-12T15:08:49.029415125Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

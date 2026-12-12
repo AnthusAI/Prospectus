@@ -1,0 +1,42 @@
+{
+  "id": "kanbus-97d4cc25-2cbb-4ecd-aa99-30a7b30f3264",
+  "title": "Promotion 2: release wave 2 and check it live",
+  "description": "CONTEXT\nWave 2 holds the two fixes that had to wait: alerts for known contacts (kanbus-580466) and the deletion-request script with the retention rule (kanbus-62b67c). The pull request that enables the operational alarms flag (infra/operational-alarms.json enabled true) rides with this promotion unless Ryan released it separately.\n\nSTEPS\n1. Coordinator: confirm both issues are merged to develop, Mac session B is closed with no open failure, and the restore runbook is merged.\n2. Coordinator: open the promotion pull request develop to main; list the issues and, under \"New AWS resources in this release\", the lifecycle rule on the records bucket (if decided) and the alarm resources (if the flag is enabled here).\n3. Ryan: merge, approve the production environment, wait for the Amplify job.\n4. Mac, about 20 minutes with a cloud thread through Remote Control:\n   a. scripts/smoke-production.ts passes.\n   b. From an address that already has a prospect, submit a demo request on anth.us. Pass: one alert email whose title says known contact; the link opens the existing prospect.\n   c. Deletion script: dry run for a test address, then apply; list-object-versions for the reported keys returns nothing; a new inquiry from that address files as a new prospect.\n   d. If the alarms flag went out here: confirm the SNS subscription and force one alarm as described in Mac session B step 5.\n   e. aws s3api get-bucket-lifecycle-configuration on the records bucket shows the decided rule (if included).\n5. Coordinator: record results on each fix issue, close this issue, and close the epic kanbus-20f796 when every child is closed.\n6. Coordinator: tell Ryan the one-time junk cleanup (kanbus-f770ad) can now use Delete forever.\n\nACCEPTANCE CRITERIA\nApproved release run, green Amplify job, and steps 4a to 4e each PASS or a filed bug.\n\nDEPENDENCIES\nBlocked by kanbus-580466, kanbus-62b67c and Mac session B.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-20f796ac-7c5f-49d7-9b39-f508553d6eab",
+  "labels": [
+    "stage-6",
+    "owner-coordinator",
+    "owner-ryan",
+    "owner-mac"
+  ],
+  "dependencies": [
+    {
+      "target": "kanbus-580466f2-ed04-4a11-8361-d2deb5a4b6af",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-62b67c0c-6453-4449-a98b-8e02f92f8835",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-710dab63-8c81-4e31-9aa3-7ad0aa1a4a26",
+      "type": "blocked-by"
+    },
+    {
+      "target": "kanbus-575a5c1d-10f2-4bab-9ba6-4aaae6c5ed5d",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-12T15:08:48.923344132Z",
+  "updated_at": "2026-12-12T15:08:49.493637694Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
